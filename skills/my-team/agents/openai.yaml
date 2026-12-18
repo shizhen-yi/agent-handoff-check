@@ -1,0 +1,3 @@
+interface:
+  display_name: "My Team Handoff"
+  short_description: "Check decisions and evidence before resuming work"

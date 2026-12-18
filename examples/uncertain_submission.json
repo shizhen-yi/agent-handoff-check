@@ -1,0 +1,11 @@
+{
+  "project": "Synthetic Desk",
+  "target": "sample submission",
+  "revision": "v3",
+  "goal": "Send the sample submission",
+  "files": ["sample.txt"],
+  "events": [
+    {"id": "ok-a", "task": "sample submission", "rev": "v3", "type": "approve", "by": "Reviewer A", "text": "Approved for sending"},
+    {"id": "try-a", "task": "sample submission", "rev": "v3", "type": "unknown", "by": "Operator A", "executed_by": "Operator A", "text": "Send result is not confirmed", "ref": "ok-a"}
+  ]
+}

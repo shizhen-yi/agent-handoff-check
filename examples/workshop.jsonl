@@ -1,0 +1,4 @@
+{"message_id":"r1","task":"workshop","text":"Review the outline."}
+{"message_id":"r2","task":"workshop","text":"Replace the live demo with a recording."}
+{"message_id":"r2","task":"workshop","text":"Send the draft to the editor."}
+{"task":"workshop","text":"Review the outline.","message_id":"r1"}

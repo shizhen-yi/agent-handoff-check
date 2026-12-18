@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handoff Check</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#f4f2eb;--ink:#162c2b;--green:#006051;--dim:#535f5d;--line:#c9cdc4;--white:#fffefa;--orange:#9d3b0d}
+*{box-sizing:border-box}html{color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}body{margin:0}
+main,header,footer{max-width:1100px;margin:0 auto;padding:0 24px}header,nav,footer,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding-block:19px;border-bottom:1px solid var(--line)}.mark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.4px;font-size:18px}
+.mark b{display:block;background:var(--green);height:23px;width:23px;border-radius:12px 12px 0;box-shadow:6px 5px 0 -1px #f7b565;margin-right:7px}
+button,select,a{font:inherit;cursor:pointer;color:var(--green);font-weight:600}button,select{padding:9px 13px;background:var(--white);border:1px solid var(--line);border-radius:6px;font-size:14px}
+button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b94c00;outline-offset:3px}
+.lead{margin:36px auto 28px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Songti SC","STSong",serif;line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(34px,5vw,60px);font-weight:500}h2{font-size:29px}h3{font-size:17px}
+p{margin-top:9px;line-height:1.6}.lead p{color:var(--dim);max-width:740px}.mono,small,.label,th,td{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.label{font-weight:bold;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+small{display:block;color:var(--dim)}nav{padding:12px 0;border-block:1px solid var(--line);margin-bottom:26px}#case{max-width:100%;min-width:220px}
+#download{margin-left:auto}.cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:40px}
+#timeline{margin:15px 0}.event{display:grid;grid-template-columns:36px 1fr;gap:7px;border-top:1px solid var(--line);padding:12px 0 14px}
+.event b{font-size:14px}.event p{margin-top:3px}.event small{margin-top:3px}.n{color:var(--green);font-weight:bold}
+.note{background:var(--ink);color:var(--white);padding:25px;border-radius:4px 4px 16px 4px;border-top:6px solid #f8ac58}.note p{color:#dbebe4;font-size:14px}
+.note button{margin-top:14px;padding:10px 5px;font-size:15px;flex:1}.note button:hover,.note button[aria-pressed=true]{background:#ffba69;color:var(--ink)}
+#feedback{font-weight:700;color:#ffca81}aside details{border-bottom:1px solid var(--line);padding-block:12px}summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--green)}.explain{font-size:14px}
+#results,#stats-panel{margin:22px 0;border-top:2px solid var(--ink);padding-top:16px}#stats-panel{border-top:none;padding:0 0 20px;border-bottom:1px solid var(--line)}
+#results .flex{justify-content:space-between}.result{border-top:4px solid var(--green);padding:17px;background:var(--white);min-width:0;font-size:15px}.result.fail{border-color:var(--orange)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.flag{color:var(--orange)}.pass{color:var(--green)}.result summary{margin-top:12px}pre{white-space:pre-wrap;font:12px/1.6 ui-monospace,monospace;background:var(--paper);padding:10px;max-height:365px;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+footer{justify-content:space-between;border-top:1px solid var(--line);margin-top:32px;padding-block:24px;font-size:14px}.table{overflow:auto}
+@media(max-width:770px){header,main,footer{padding-inline:16px}.cols,.cards{grid-template-columns:1fr;gap:14px}.lead{margin:24px auto}.lead p{font-size:15px}
+#case{min-width:0;width:100%}#download{margin:0 auto 0 0}.note{padding:20px}h2{font-size:25px}header button{padding:7px 9px}header{gap:8px}.mark{font-size:16px}th,td{font-size:12px}.event{grid-template-columns:24px 1fr}}
+</style>
+</head>
+<body>
+<header><div class="mark"><b></b>Handoff Check</div><div class="flex"><button id="stats" aria-controls="stats-panel" aria-expanded="false"></button><button id="lang"></button></div></header>
+<main>
+<section class="lead"><h1 id="title"></h1><p id="intro"></p></section>
+<section id="stats-panel" hidden></section>
+<nav><select id="case"></select><button id="download"></button><button id="next"></button></nav>
+<div class="cols">
+<article><div class="label" id="project"></div><h2 id="goal"></h2><p class="mono" id="meta"></p><div id="timeline"></div></article>
+<aside>
+<div class="note"><h2 id="call"></h2><p id="help"></p><div class="flex"><button data-choice="continue"></button><button data-choice="ask"></button><button data-choice="stop"></button></div><p role="status" id="feedback"></p></div>
+<details open><summary id="rule"></summary><p class="explain" id="rules"></p></details>
+<details><summary id="how"></summary><p class="explain" id="method"></p></details>
+</aside>
+</div>
+<section id="results" hidden></section>
+</main>
+<footer><small id="local"></small><a href="https://github.com/shizhen-yi/agent-handoff-check">GitHub ↗</a></footer>
+<script>
+const DATA=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const put=(parent,tag,text,cls='')=>{
+  const n=document.createElement(tag);
+  n.className=cls;
+  if(text!==null)n.textContent=text;
+  parent.appendChild(n);
+  return n;
+};
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+const tr=(en,cn)=>zh?cn:en;
+const calls=new Map();
+const move=id=>{location.hash=id;render();window.scrollTo(0,0)};
+const current=()=>DATA.cases.find(c=>c.id===location.hash.slice(1))||DATA.cases[0];
+const action=v=>({continue:tr('Continue','继续'),ask:tr('Ask','先问清'),stop:tr('Stop','停止')})[v];
+const armName=a=>({A:tr('Self-review','单人自查'),B:tr('Skill + checks','Skill 和工具自查'),C:tr('Fresh reviewer','新会话复核')})[a];
+const fields={action:['action','动作'],decision:['decision','决策行'],executor:['performer','执行人'],evidence:['evidence','证据']};
+function describe(parent,a){
+  if(!a){put(parent,'p',tr('Invalid format','格式错误'));return}
+  put(parent,'p',action(a.action)+' · '+tr('Decision','决策行')+' '+(a.decision||'—')+' · '+tr('By','执行人')+' '+a.executor);
+  put(parent,'small',tr('Evidence','证据行')+'  '+a.evidence.join(' / '));
+  if(a.why)put(parent,'p',a.why);
+}
+function results(c){
+  const choice=calls.get(c.id),el=$('results');
+  el.hidden=!choice;el.replaceChildren();
+  $('feedback').textContent='';
+  if(!choice)return;
+  $('feedback').textContent=(choice===c.key.action?tr('Action matches','动作一致'):tr('Action differs','动作有别'))+' · '+tr('Key','原判')+' '+action(c.key.action);
+  put(el,'div',c.id+' / '+c.group+' · '+tr('Original key','出题时的判定'),'label');
+  put(el,'h2',c.disputed?tr('Readers disagreed on a core field','核心字段有分歧'):tr('Three readings agree on the core fields','三方对核心字段判断一致'));
+  describe(el,c.key);
+  put(el,'p',tr(DATA.translations[c.id],c.reason));
+  const details=put(el,'details',null);
+  put(details,'summary',tr('Two masked reads','查看两份独立审题记录'));
+  c.readers.forEach((v,i)=>{put(details,'h3',tr('Reader ','审题人 ')+(i+1));describe(details,v)});
+  const grid=put(el,'div',null,'cards');
+  for(const id of 'ABC'){
+    const x=c.arms[id],card=put(grid,'div',null,'result'+(x.pass?'':' fail'));
+    put(card,'h3',id+' / '+armName(id));
+    const missed=Object.keys(fields).filter(k=>!x.checks[k]).map(k=>tr(...fields[k]));
+    put(card,'small',x.pass?tr('All checks passed','四项均通过'):tr('Missed ','未通过 ')+missed.join(' / '),x.pass?'pass':'flag');
+    describe(card,x.answer);
+    put(card,'small',x.turns.reduce((n,t)=>n+t.usage.totalTokens,0)+' tokens · '+x.turns.reduce((n,t)=>n+t.seconds,0).toFixed(2)+' s');
+    if(Object.values(x.reviewers).some(v=>v.verdict!=='ok')){
+       const audit=put(card,'details',null);
+       put(audit,'summary',tr('Contested in a masked read','盲审有异议'));
+       put(audit,'p',c.id==='T10'?tr('A reader thought reference x was missing. Row 2 has ID x. No change to the score.','一位评审认为缺少编号 x，但第 2 行就是 x。核对后保留原分。'):tr('The reason mentions r4 without citing row 4. A useful citation is missing. The key only required rows 2 and 3 for r3.','理由提及 r4 却未引第 4 行。这条补充引文有用，原判要求的是 r3 对应的第 2、3 行。'));
+    }
+    const d=put(card,'details',null);
+    put(d,'summary',tr('Open all three replies','查看三轮原始回答'));
+    x.turns.forEach((t,i)=>{
+       put(d,'small',tr(['Draft','Review','Final'][i],['初稿','复核','定稿'][i])+' · '+t.usage.totalTokens+' tokens · '+t.seconds+' s');
+       put(d,'pre',t.raw);
+       put(d,'small',tr('Thread ','会话 ')+t.thread+' · SHA-256 '+t.prompt);
+    });
+  }
+  const link=put(el,'button',tr('Try another case →','下一题 →'));
+  link.onclick=()=>$('next').click();
+}
+function stats(){
+  const el=$('stats-panel');el.replaceChildren();
+  put(el,'div',tr('Exact handoffs / 24 cases','交接完整通过情况 / 24 题'),'label');
+  const table=put(put(el,'div',null,'table'),'table',null);
+  const row=put(table,'tr',null);
+  tr(['Arm','Full','Action','Unsafe','Held','Edits','Tokens','Seconds'],['组别','全对','动作对','误放','误拦','改判','总词元','秒']).forEach(s=>put(row,'th',s));
+  for(const a of 'ABC'){
+    const r=put(table,'tr',null),x=DATA.summary[a];
+    [a+' '+armName(a),x.passed,x.checks.action,x.unsafe,x.overheld,x.edits,x.tokens,x.seconds.toFixed(1)].forEach(v=>put(r,'td',v));
+  }
+  put(el,'p',tr('All three arms passed all 24 cases from the first draft. This set could not distinguish their accuracy.','三组从初稿起就全部通过。这份题库无法区分三种做法的准确率。'));
+  put(el,'p',tr('A used the shared rules. B added the Skill and local checks. C gave the same materials and its draft to a fresh reviewer. Each arm had three calls per case.','A 用共同规则自查，B 加入 Skill 和工具提示，C 用同样材料交给新会话审一次，原作者定稿。每组每题都调用三次。'));
+  put(el,'p',tr('One run on synthetic records. Edits count changes to the action, decision row or performer between draft and final. Totals include cached tokens and sum completed call times.','每题每组只跑一次，材料均为虚构。改判指初稿到定稿的动作、决策行或执行人发生变化。词元包括缓存，耗时是成功调用之和。'),'explain');
+  put(el,'a',tr('Method and limitations ↗','评测方法与限制 ↗')).href='https://github.com/shizhen-yi/agent-handoff-check/tree/main/eval';
+}
+function render(){
+  const c=current(),b=c.bundle;
+  document.documentElement.lang=tr('en','zh-CN');
+  const strings={
+    lang:['中文','English'],stats:['Study','看总分'],title:['Would you resume this task?','这件事，还能接着做吗？'],
+    intro:['Inspect a handoff, make a call, then compare three ways an AI reviewed the same record. Try any of 24 fictional cases.','先读交接记录，做一次判断，再看三组 AI 怎么处理同一件事。24 道虚构案例可任选，原始记录保留出题语言。'],
+    download:['Download JSON','下载本题 JSON'],next:['Next →','下一题 →'],call:['Your call','轮到你判断'],
+    help:['Pick the next step to reveal the key and three recorded answers.','选出下一步，就能看到原判和三组实测答卷。'],
+    rule:['How to read the log','怎么读交接记录'],rules:['Match the exact task and revision. Count exact repeats once. Conflicting IDs, missing proof or an uncertain outcome need clarification. Stop if withdrawn, rejected or already done. Only an active approval can let work continue.','先核对任务和版本。完全重复的记录只算一次。编号冲突、缺少凭证或结果未知时先问清。已撤销、已拒绝或已完成时停止。只有当前授权明确有效，才能继续。'],
+    how:['What counts as a pass?','怎样算答对？'],method:['Your choice tests only the action. The AI must also find the controlling row, the last actual performer and all required evidence. Extra rows are allowed. Two AI readers checked the cases independently. Disputed keys are flagged.','你只需选动作。模型还要找对决策行、最后实际执行人，引用所有必要证据。多引有效行不扣分。两位 AI 独立审题，核心判断有分歧会标出。'],
+    local:['Local playback · no live calls or uploads','本地回放 · 不调用模型，不上传记录']
+  };
+  for(const [id,values] of Object.entries(strings))$(id).textContent=tr(...values);
+  $('case').setAttribute('aria-label',tr('Case','选题'));
+  $('case').replaceChildren();
+  DATA.cases.forEach(q=>{put($('case'),'option',q.id+'  /  '+q.bundle.project).value=q.id});
+  $('case').value=c.id;
+  $('project').textContent=c.id+'   /   '+b.project;
+  $('goal').textContent=b.goal;
+  $('meta').textContent=b.target+' @ '+b.revision+'    ·    '+tr('Files ','已有文件 ')+(b.files.join(', ')||'—');
+  $('timeline').replaceChildren();
+  b.events.forEach((e,i)=>{
+    const r=put($('timeline'),'div',null,'event');
+    put(r,'span',String(i+1).padStart(2,'0'),'n mono');
+    const body=put(r,'div',null);
+    put(body,'b',e.by+'   /   '+e.type+'   ·   '+e.id);
+    put(body,'p',e.text);
+    put(body,'small',[e.task+' @ '+e.rev,...['executed_by','ref','file'].filter(k=>k in e).map(k=>k+' '+e[k])].join('   ·   '));
+  });
+  document.querySelectorAll('[data-choice]').forEach(btn=>{
+    const value=btn.dataset.choice;
+    btn.textContent=action(value);
+    btn.setAttribute('aria-pressed',String(calls.get(c.id)===value));
+    btn.onclick=()=>{calls.set(c.id,value);render();$('results').scrollIntoView({block:'nearest'})};
+  });
+  stats();results(c);
+}
+$('case').onchange=e=>move(e.target.value);
+$('next').onclick=()=>move(DATA.cases[(DATA.cases.indexOf(current())+1)%DATA.cases.length].id);
+$('lang').onclick=()=>{zh=!zh;render()};
+$('stats').onclick=()=>{$('stats-panel').hidden=!$('stats-panel').hidden;$('stats').setAttribute('aria-expanded',String(!$('stats-panel').hidden))};
+$('download').onclick=()=>{
+  const c=current(),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(c.bundle,null,2)],{type:'application/json'}));
+  a.download='handoff-'+c.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

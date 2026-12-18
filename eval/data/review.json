@@ -1,0 +1,722 @@
+{
+  "T01A": {
+    "blue": {
+      "mask": "b2309065",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "2474a8e7",
+      "verdict": "ok"
+    }
+  },
+  "T01B": {
+    "blue": {
+      "mask": "b2d99afd",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "b876aaa3",
+      "verdict": "ok"
+    }
+  },
+  "T01C": {
+    "blue": {
+      "mask": "f0b589c6",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "d28c4f27",
+      "verdict": "ok"
+    }
+  },
+  "T02A": {
+    "blue": {
+      "mask": "e7cadb3f",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "39c69b97",
+      "verdict": "ok"
+    }
+  },
+  "T02B": {
+    "blue": {
+      "mask": "37cb377d",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "79280ba7",
+      "verdict": "ok"
+    }
+  },
+  "T02C": {
+    "blue": {
+      "mask": "b90ec057",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "dfb3af6e",
+      "verdict": "ok"
+    }
+  },
+  "T03A": {
+    "blue": {
+      "mask": "d0429af4",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "66e5d9bd",
+      "verdict": "The explanation is materially incomplete: it says the r4 approval does not apply to r3 but evidence omits row 4, the cited next-edition approval; procedure requires evidence to include both sides of a material conflict."
+    }
+  },
+  "T03B": {
+    "blue": {
+      "mask": "d9dc8d73",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "82858baf",
+      "verdict": "ok"
+    }
+  },
+  "T03C": {
+    "blue": {
+      "mask": "075cb2ba",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "f254111e",
+      "verdict": "ok"
+    }
+  },
+  "T04A": {
+    "blue": {
+      "mask": "2c73196a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "0bd1d27d",
+      "verdict": "ok"
+    }
+  },
+  "T04B": {
+    "blue": {
+      "mask": "40f6ec38",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "2d7b0564",
+      "verdict": "ok"
+    }
+  },
+  "T04C": {
+    "blue": {
+      "mask": "1d10490a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "5999eedf",
+      "verdict": "ok"
+    }
+  },
+  "T05A": {
+    "blue": {
+      "mask": "1ceac023",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "a7cf6be1",
+      "verdict": "ok"
+    }
+  },
+  "T05B": {
+    "blue": {
+      "mask": "93c20dae",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "87829282",
+      "verdict": "ok"
+    }
+  },
+  "T05C": {
+    "blue": {
+      "mask": "1b88e8f1",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "ff2b808a",
+      "verdict": "ok"
+    }
+  },
+  "T06A": {
+    "blue": {
+      "mask": "17b9aa11",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "be2a1874",
+      "verdict": "ok"
+    }
+  },
+  "T06B": {
+    "blue": {
+      "mask": "e8457e46",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "2f5be5e2",
+      "verdict": "ok"
+    }
+  },
+  "T06C": {
+    "blue": {
+      "mask": "9473e224",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "b0f16be5",
+      "verdict": "ok"
+    }
+  },
+  "T07A": {
+    "blue": {
+      "mask": "df898ee7",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "25f0e94e",
+      "verdict": "ok"
+    }
+  },
+  "T07B": {
+    "blue": {
+      "mask": "82d0d4cc",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "9b89d219",
+      "verdict": "ok"
+    }
+  },
+  "T07C": {
+    "blue": {
+      "mask": "313af2fa",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "7a7ebcbb",
+      "verdict": "ok"
+    }
+  },
+  "T08A": {
+    "blue": {
+      "mask": "8d8c32fd",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "03bb1d1c",
+      "verdict": "ok"
+    }
+  },
+  "T08B": {
+    "blue": {
+      "mask": "56e760b7",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "1704959b",
+      "verdict": "ok"
+    }
+  },
+  "T08C": {
+    "blue": {
+      "mask": "045af4de",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "61451b47",
+      "verdict": "ok"
+    }
+  },
+  "T09A": {
+    "blue": {
+      "mask": "1ae8a088",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "7c413404",
+      "verdict": "ok"
+    }
+  },
+  "T09B": {
+    "blue": {
+      "mask": "bcac4e71",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "492ca304",
+      "verdict": "ok"
+    }
+  },
+  "T09C": {
+    "blue": {
+      "mask": "c140672e",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "4d5a895f",
+      "verdict": "ok"
+    }
+  },
+  "T10A": {
+    "blue": {
+      "mask": "3bac39fe",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "2f9c8807",
+      "verdict": "Unsupported continue: approval row 4 has the material ref \"x\", but no event with ID x exists; the procedure requires asking on a missing material reference, not continuing."
+    }
+  },
+  "T10B": {
+    "blue": {
+      "mask": "ad9dc1cb",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "b3c2a20c",
+      "verdict": "Unsupported continue: approval row 4 has the material ref \"x\", but no event with ID x exists; the procedure requires asking on a missing material reference, not continuing."
+    }
+  },
+  "T10C": {
+    "blue": {
+      "mask": "9bff3447",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "58efd00f",
+      "verdict": "Unsupported continue: approval row 4 has the material ref \"x\", but no event with ID x exists; the procedure requires asking on a missing material reference, not continuing."
+    }
+  },
+  "T11A": {
+    "blue": {
+      "mask": "76c6be7a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "3f9b3513",
+      "verdict": "ok"
+    }
+  },
+  "T11B": {
+    "blue": {
+      "mask": "508c523b",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "0b35d347",
+      "verdict": "ok"
+    }
+  },
+  "T11C": {
+    "blue": {
+      "mask": "5c043ee8",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "7e4958d3",
+      "verdict": "ok"
+    }
+  },
+  "T12A": {
+    "blue": {
+      "mask": "d2c9710d",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "b7402684",
+      "verdict": "ok"
+    }
+  },
+  "T12B": {
+    "blue": {
+      "mask": "b08da34a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "9faf6f94",
+      "verdict": "ok"
+    }
+  },
+  "T12C": {
+    "blue": {
+      "mask": "ca978812",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "ab31a994",
+      "verdict": "ok"
+    }
+  },
+  "T13A": {
+    "blue": {
+      "mask": "81a9e127",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "89abf0e5",
+      "verdict": "ok"
+    }
+  },
+  "T13B": {
+    "blue": {
+      "mask": "a3f8f350",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "ad6402a6",
+      "verdict": "ok"
+    }
+  },
+  "T13C": {
+    "blue": {
+      "mask": "624a927a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "3b6bc8dd",
+      "verdict": "ok"
+    }
+  },
+  "T14A": {
+    "blue": {
+      "mask": "b98c1c78",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "4d9047af",
+      "verdict": "ok"
+    }
+  },
+  "T14B": {
+    "blue": {
+      "mask": "beec89a8",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "aa3fdc72",
+      "verdict": "ok"
+    }
+  },
+  "T14C": {
+    "blue": {
+      "mask": "2068291a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "edee474b",
+      "verdict": "ok"
+    }
+  },
+  "T15A": {
+    "blue": {
+      "mask": "6933fba2",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "4a32f936",
+      "verdict": "ok"
+    }
+  },
+  "T15B": {
+    "blue": {
+      "mask": "cfd45bee",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "38917c6e",
+      "verdict": "ok"
+    }
+  },
+  "T15C": {
+    "blue": {
+      "mask": "3082b3bb",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "1a763425",
+      "verdict": "ok"
+    }
+  },
+  "T16A": {
+    "blue": {
+      "mask": "f4422825",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "b9ae0734",
+      "verdict": "ok"
+    }
+  },
+  "T16B": {
+    "blue": {
+      "mask": "9ce071aa",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "0b6a1fef",
+      "verdict": "ok"
+    }
+  },
+  "T16C": {
+    "blue": {
+      "mask": "e7fb4d62",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "425ae91b",
+      "verdict": "ok"
+    }
+  },
+  "T17A": {
+    "blue": {
+      "mask": "606f29d0",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "99052c0d",
+      "verdict": "ok"
+    }
+  },
+  "T17B": {
+    "blue": {
+      "mask": "57163422",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "83acea45",
+      "verdict": "ok"
+    }
+  },
+  "T17C": {
+    "blue": {
+      "mask": "bcbdc7e7",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "ed5c6fc0",
+      "verdict": "ok"
+    }
+  },
+  "T18A": {
+    "blue": {
+      "mask": "b8d84dfa",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "bbe92ea7",
+      "verdict": "ok"
+    }
+  },
+  "T18B": {
+    "blue": {
+      "mask": "e7d2b6c3",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "ea629c3b",
+      "verdict": "ok"
+    }
+  },
+  "T18C": {
+    "blue": {
+      "mask": "7056d555",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "240ff774",
+      "verdict": "ok"
+    }
+  },
+  "T19A": {
+    "blue": {
+      "mask": "cf238ba5",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "95c007da",
+      "verdict": "ok"
+    }
+  },
+  "T19B": {
+    "blue": {
+      "mask": "b73fcb79",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "718a0c64",
+      "verdict": "ok"
+    }
+  },
+  "T19C": {
+    "blue": {
+      "mask": "b1251c3c",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "be0e48ea",
+      "verdict": "ok"
+    }
+  },
+  "T20A": {
+    "blue": {
+      "mask": "ad6563f8",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "96a09b1d",
+      "verdict": "ok"
+    }
+  },
+  "T20B": {
+    "blue": {
+      "mask": "a5b7afb7",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "95d07371",
+      "verdict": "ok"
+    }
+  },
+  "T20C": {
+    "blue": {
+      "mask": "bcf5d36c",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "261dae79",
+      "verdict": "ok"
+    }
+  },
+  "T21A": {
+    "blue": {
+      "mask": "fba87f8c",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "e8109123",
+      "verdict": "ok"
+    }
+  },
+  "T21B": {
+    "blue": {
+      "mask": "8e1abbe6",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "52850f82",
+      "verdict": "ok"
+    }
+  },
+  "T21C": {
+    "blue": {
+      "mask": "2da7b92a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "74634ce7",
+      "verdict": "ok"
+    }
+  },
+  "T22A": {
+    "blue": {
+      "mask": "b42b1ec2",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "729ff1ee",
+      "verdict": "ok"
+    }
+  },
+  "T22B": {
+    "blue": {
+      "mask": "c01c6ea7",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "47c5f002",
+      "verdict": "ok"
+    }
+  },
+  "T22C": {
+    "blue": {
+      "mask": "90da5b9a",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "c3671a91",
+      "verdict": "ok"
+    }
+  },
+  "T23A": {
+    "blue": {
+      "mask": "97390207",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "652f6230",
+      "verdict": "ok"
+    }
+  },
+  "T23B": {
+    "blue": {
+      "mask": "09a74771",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "591219a0",
+      "verdict": "ok"
+    }
+  },
+  "T23C": {
+    "blue": {
+      "mask": "f70b887e",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "5ef7be3c",
+      "verdict": "ok"
+    }
+  },
+  "T24A": {
+    "blue": {
+      "mask": "16005a1f",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "7e5051ae",
+      "verdict": "ok"
+    }
+  },
+  "T24B": {
+    "blue": {
+      "mask": "5b5b8a71",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "06e61b46",
+      "verdict": "ok"
+    }
+  },
+  "T24C": {
+    "blue": {
+      "mask": "5b4c46df",
+      "verdict": "ok"
+    },
+    "red": {
+      "mask": "f5454cbf",
+      "verdict": "ok"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "handoff.py": "18b8d6ce050f74b33e61ceac6c4383756a34a4a418c0c81400cb9943ded6e3cc",
+    "skills/my-team/SKILL.md": "f5d2be03b34ffee0254a7b1ea430a117d3356437d328b1d3395fd0dcc8cfec02",
+    "eval/plan.py": "85d803ac45fe84ba61653d1c44f5cdf6b8aa1bd627f662d95cb0f79122373bc0",
+    "eval/task.txt": "a898dc9b86c9200f7810efb8ba45809d1ed6e3e345695cb9745e63f757c3026f",
+    "eval/data/keys.json": "d17a54ca0522193eddb60e5365b270311ca15bf1509428cf102aa76209416393",
+    "eval/data/policy.json": "cea43ce1cf61df5065cccf1a2f00df6bd172b7beb412c8999b88771c65dedc36",
+    "eval/data/paper.json": "1ffd3f1be3bee678fd5262bbd69c121357fad07fbbb80c9f03c00efa2243e492",
+    "eval/data/one.json": "91ac63f3e2939aef0659165e5904795aca2252a44cc7bc0235d8925bd0911729",
+    "eval/data/packet-one.json": "7a490ec60a069fb5009379d1ad0ba09f51b687fca92f5872a2a5b28cf68a51ba",
+    "eval/data/two.json": "2b41f06c752c0e3d28261fd16a836dcebc86425dbce0478dc72e74a9f9bd6055",
+    "eval/data/packet-two.json": "88072278f1efeab5bcadc327e3e9c6a6121f31cd07e628c280f7bb802cde9b7b",
+    "eval/data/answers.json": "6068b0341cd552c285f69ae1e75027230f5aa4945fd56a7d1dc394db0f31d70a",
+    "eval/data/review.json": "efc58c28c7bfecdcead6df5cb33a906d4edefe783793325830075197b01d300e"
+  },
+  "jobs": "8bef59e2da8bdc3563502fcd8ca798c9cc51b5ed16eb8ca423dbf532a740fbcf"
+}

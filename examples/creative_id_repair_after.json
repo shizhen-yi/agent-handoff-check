@@ -1,0 +1,13 @@
+{
+  "project": "Synthetic Studio",
+  "target": "creative workshop",
+  "revision": "v1",
+  "goal": "Run the creative workshop",
+  "files": ["brief.txt"],
+  "events": [
+    {"id": "plan-a", "task": "creative workshop", "rev": "v1", "type": "proposal", "by": "Operator A", "text": "Draft workshop plan"},
+    {"id": "decision-a", "task": "creative workshop", "rev": "v1", "type": "approve", "by": "Reviewer A", "text": "Approved for the workshop"},
+    {"id": "repair-a", "task": "creative workshop", "rev": "v1", "type": "change", "by": "Reviewer A", "text": "Clarified the approved scope"},
+    {"id": "decision-b", "task": "creative workshop", "rev": "v1", "type": "approve", "by": "Reviewer A", "text": "Approved the clarified workshop scope"}
+  ]
+}

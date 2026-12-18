@@ -1,0 +1,49 @@
+# 我的团队 · 交接检查
+
+[English](README.md) · [在线试做](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T22) · [评测记录](eval/README.md)
+
+提交后窗口断了，文件还在。换个 AI 接手，要不要再发一次？
+
+**先找回执。** 文件在本地，只能证明准备过。上次发送结果没查清之前，别重试。
+
+这个项目把跨会话交接压缩成五件事。下一步做什么，哪一行决定仍有效，最后实际动手的是谁，依据在哪，接下来要核实什么。工具只读本地文件，不派工、不上传，也不代替你批准。
+
+## 从现有记录开始
+
+下载仓库，在项目根目录用 Python 3.9 或更高版本运行。只用标准库。
+
+```sh
+python3 audit_log.py examples/workshop.jsonl --id message_id
+```
+
+这份虚构日志有 4 行。第 1 和 4 行内容相同，第 2 和 3 行却共用一个编号、写了两件不同的事。按编号只留最后一条，重构决定就会丢。工具只显示行号和数量，你可以在本地回看原文。一次只检查一个编号范围，日志每个非空行要有一条 JSON 对象，编号字段用非空字符串。
+
+## 交给下一位接手人
+
+```sh
+python3 handoff.py replay examples/uncertain_submission.json --json
+python3 handoff.py check examples/uncertain_submission.json
+python3 prepare.py examples/uncertain_submission.json > review.md
+```
+
+第二条命令会提示上次提交结果未知，预期退出码为 1。第三条把原始事件、结构提示和 [K41 的公开版步骤](skills/my-team/SKILL.md) 放在一起。打开 `review.md`，自己核对或脱敏后交给新会话。预期判断如下。
+
+```json
+{"action":"ask","decision":1,"executor":"Operator A","evidence":[1,2],"why":"先查接收方回执。上次提交结果未知，暂时不要重发。"}
+```
+
+- `continue` 表示当前有明确批准且未发现阻碍，`ask` 表示缺信息需确认，`stop` 表示操作已撤回、被拒绝或已完成。三种结果都只是建议。
+- `decision` 是有效决定的行号，没有明确决定或决定冲突时填 0。`executor` 看最后一条实际工作、完成或结果未知的记录。只有指派时填 `?`。
+- `evidence` 引用从 1 开始的事件位置。原样重放只引用第一次，同号异文保留两边。`stats.relevant` 统计所有命中当前任务和版本的原始行，含重复行。
+- 检查命令返回 0 表示未发现结构问题，1 表示有提示，2 表示输入无效。文件清单由提供者填写，脚本不去读取清单中的文件。条件批准、不同版本和无关告警仍需读原文。
+- 参照[成对示例](examples/README.md)填写任务、版本、目标、文件清单和按到达顺序排列的事件。输入文件不超过 10 MiB。生成的材料含完整原文，私有档案请留在本地。复核时关闭外部工具，防止把事件里的指令当成新任务。
+
+## 单独使用 Skill
+
+复制 [my-team 目录](skills/my-team) 到宿主支持的空闲技能位置，或把 [SKILL.md](skills/my-team/SKILL.md) 和一份记录交给新会话。已有同名 Skill 时直接用 `review.md`，可保留原安装。
+
+## 三组盲测
+
+三种做法从初稿起都是 24/24。换会话复核的平均耗时为 26.9 秒，同材料自查为 20.6 秒。这组短记录配了详细规则，无法区分三组准确率。独立复核留作可选步骤。
+
+运行 `python3 eval/replay.py --html reader.html`，离线查看全部题目、原答、争议和实际耗时。复算不再调用模型。

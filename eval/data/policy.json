@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "cli": "0.173.0",
+  "budget": "Three completed calls per case per arm. Same 160-word limit per reply. Count actual usage and elapsed model seconds. Transport interruption without an answer is logged and retried separately.",
+  "arms": {
+    "A": "single thread, task contract only",
+    "B": "single thread, contract plus Skill and local findings",
+    "C": "same materials as B, fresh reviewer thread sees the bundle and the proposed answer; author finalizes"
+  },
+  "score": "All four checks must pass. Exact action, controlling row, performer and inclusion of every required evidence position. Extra valid citations allowed. Record malformed answers, wrong releases and needless holds. Reasons must be nonempty. Text quality is not scored.",
+  "audit": "Two masked reads on shuffled inputs. Keep the initial key. Additionally report cases where author and both readers agree on action, decision and performer. Use the original evidence requirements in both views.",
+  "change": "B vs A and C vs B require at least three more full passes on 24, no more needless holds or draft-to-final core revisions, and zero unsupported continues. Revisions count changed action, decision or performer as a proxy for rework. Track corrections and regressions separately. No claim of population superiority."
+}
