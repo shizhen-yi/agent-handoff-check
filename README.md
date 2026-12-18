@@ -1,14 +1,28 @@
 # Agent Handoff Check
 
-[中文说明](README.zh-CN.md) · [Try a case in your browser](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02) · [Read the study](eval/README.md)
+[中文说明](README.zh-CN.md)
 
-A submission timed out. The file is still on disk. Should the next agent send it again?
+**The connection dropped after the last byte. Send the file again?**
 
-**Ask for the receipt first.** A file proves preparation. It cannot tell you what happened at the destination.
+Another agent tried to send a proof to the binder. The local PDF opens. Can you tell from six log entries whether the binder got it?
 
-Handoff Check helps someone taking over a task reconstruct the last decision, distinguish the person assigned from the person who did the work, and find evidence gaps before resuming. The Python tools read local files. They make no model calls and never dispatch work.
+**[Make the call, then check the evidence →](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02)**
 
-## Try it in a minute
+[![Three entries from case T02. Jan asked for the proof to be sent to the binder, Ray reported a lost connection after the last byte with no receipt, and Noor could open the local copy.](docs/handoff-en.png)](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02)
+
+The Skill guides the review. The Python tools flag gaps and repeated events locally. You decide whether to act. The example is fictional and the tools never send the file.
+
+## Check the same case locally
+
+Download `handoff-T02.json` from the demo and save it in the repository root. With Python 3.9+ installed, run
+
+```sh
+python3 handoff.py check handoff-T02.json
+```
+
+You should see three findings and exit code `1`. Row 6 repeats row 3, the receipt is missing, and the recorded performers differ. Read the highlighted rows to decide what to do. [See how three review methods handled 24 cases](eval/README.md).
+
+## Start a fresh handoff
 
 Use Python 3.9 or later. No packages or keys are needed. Run these commands from the repository root.
 

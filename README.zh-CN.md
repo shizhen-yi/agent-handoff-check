@@ -1,12 +1,26 @@
 # 我的团队 · 交接检查
 
-[English](README.md) · [在线试做](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T22) · [评测记录](eval/README.md)
+[English](README.md)
 
-提交后窗口断了，文件还在。换个 AI 接手，要不要再发一次？
+**传完最后一个字节就断线了。换你接手，要不要再发一次？**
 
-**先找回执。** 文件在本地，只能证明准备过。上次发送结果没查清之前，别重试。
+上一位 Agent 在给装订厂发校样。本地文件还能打开，对方收到没有？六条记录里，谁批准、谁动手、谁只是记下了结果，都得分清。
 
-这个项目把跨会话交接压缩成五件事。下一步做什么，哪一行决定仍有效，最后实际动手的是谁，依据在哪，接下来要核实什么。工具只读本地文件，不派工、不上传，也不代替你批准。
+**[先做判断，再看依据落在哪几行 →](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T02)**
+
+[![T02 节选。Jan 指示发送，Ray 记下断线且没有回执，Noor 确认本地文件能打开。](docs/handoff-zh.png)](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T02)
+
+Skill 带你核对记录，Python 工具在本地标出信息缺口和重复事件。下一步由你决定。案例是虚构的，工具不会替你发送文件。
+
+## 在本地复查同一道题
+
+在演示里下载 `handoff-T02.json`，放到仓库根目录，用 Python 3.9 或以上版本执行。
+
+```sh
+python3 handoff.py check handoff-T02.json
+```
+
+这次检查会报出三处疑点，退出码为 `1`。第 6 行重复了第 3 行，发送结果未知，执行人也有变化。回到页面对照高亮行，自己决定是否重发。还可以看[三组评审在 24 道题上的表现](eval/README.md)。
 
 ## 从现有记录开始
 
@@ -26,7 +40,7 @@ python3 handoff.py check examples/uncertain_submission.json
 python3 prepare.py examples/uncertain_submission.json > review.md
 ```
 
-第二条命令会提示上次提交结果未知，预期退出码为 1。第三条把原始事件、结构提示和 [K41 的公开版步骤](skills/my-team/SKILL.md) 放在一起。打开 `review.md`，自己核对或脱敏后交给新会话。预期判断如下。
+第二条命令会提示上次提交结果未知，预期退出码为 1。第三条把原始事件、结构提示和 [my-team 交接步骤](skills/my-team/SKILL.md) 放在一起。打开 `review.md`，自己核对或脱敏后交给新会话。预期判断如下。
 
 ```json
 {"action":"ask","decision":1,"executor":"Operator A","evidence":[1,2],"why":"先查接收方回执。上次提交结果未知，暂时不要重发。"}

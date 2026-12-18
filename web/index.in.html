@@ -31,6 +31,12 @@ table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 5p
 footer{justify-content:space-between;border-top:1px solid var(--line);margin-top:32px;padding-block:24px;font-size:14px}.table{overflow:auto}
 @media(max-width:770px){header,main,footer{padding-inline:16px}.cols,.cards{grid-template-columns:1fr;gap:14px}.lead{margin:24px auto}.lead p{font-size:15px}
 #case{min-width:0;width:100%}#download{margin:0 auto 0 0}.note{padding:20px}h2{font-size:25px}header button{padding:7px 9px}header{gap:8px}.mark{font-size:16px}th,td{font-size:12px}.event{grid-template-columns:24px 1fr}}
+.event.cited{border-left:4px solid var(--green);padding-left:10px;background:#e4eee9}
+.cite-label{color:var(--green);font-weight:700;font-size:12px;display:inline-block;margin-left:8px}
+#local-check{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#local-check pre{background:var(--white);border:1px solid var(--line);padding:11px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+#local-check p{font-size:14px}#local-check .flex{gap:8px}
+#go-evidence{color:#fee2bb;text-underline-offset:4px;font-size:14px}
 </style>
 </head>
 <body>
@@ -42,9 +48,15 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 <div class="cols">
 <article><div class="label" id="project"></div><h2 id="goal"></h2><p class="mono" id="meta"></p><div id="timeline"></div></article>
 <aside>
-<div class="note"><h2 id="call"></h2><p id="help"></p><div class="flex"><button data-choice="continue"></button><button data-choice="ask"></button><button data-choice="stop"></button></div><p role="status" id="feedback"></p></div>
+<div class="note"><h2 id="call"></h2><p id="help"></p><div class="flex"><button data-choice="continue"></button><button data-choice="ask"></button><button data-choice="stop"></button></div><p role="status" id="feedback"></p><a href="#timeline" id="go-evidence" hidden></a></div>
 <details open><summary id="rule"></summary><p class="explain" id="rules"></p></details>
 <details><summary id="how"></summary><p class="explain" id="method"></p></details>
+<div id="local-check">
+<h3 id="check-title"></h3><p id="check-help"></p>
+<pre id="replay-code"></pre>
+<div class="flex"><button id="save-bundle"></button><button id="copy-check"></button></div>
+<p id="check-exit"></p>
+</div>
 </aside>
 </div>
 <section id="results" hidden></section>
@@ -78,7 +90,11 @@ function results(c){
   const choice=calls.get(c.id),el=$('results');
   el.hidden=!choice;el.replaceChildren();
   $('feedback').textContent='';
+  const evidence=$('go-evidence');
+  evidence.hidden=!choice;
   if(!choice)return;
+  evidence.textContent=tr('See evidence in rows ','回看证据行 ')+c.key.evidence.join(' · ');
+  evidence.onclick=e=>{e.preventDefault();const row=$('timeline').querySelector('.cited');if(row){row.focus({preventScroll:true});row.scrollIntoView({block:'center'})}};
   $('feedback').textContent=(choice===c.key.action?tr('Action matches','动作一致'):tr('Action differs','动作有别'))+' · '+tr('Key','原判')+' '+action(c.key.action);
   put(el,'div',c.id+' / '+c.group+' · '+tr('Original key','出题时的判定'),'label');
   put(el,'h2',c.disputed?tr('Readers disagreed on a core field','核心字段有分歧'):tr('Three readings agree on the core fields','三方对核心字段判断一致'));
@@ -126,6 +142,26 @@ function stats(){
   put(el,'p',tr('One run on synthetic records. Edits count changes to the action, decision row or performer between draft and final. Totals include cached tokens and sum completed call times.','每题每组只跑一次，材料均为虚构。改判指初稿到定稿的动作、决策行或执行人发生变化。词元包括缓存，耗时是成功调用之和。'),'explain');
   put(el,'a',tr('Method and limitations ↗','评测方法与限制 ↗')).href='https://github.com/shizhen-yi/agent-handoff-check/tree/main/eval';
 }
+
+async function copyText(button,block){
+  const text=block.textContent;
+  const original=button.dataset.label;
+  const request=Symbol();
+  button.copyRequest=request;
+  const active=()=>button.copyRequest===request && block.textContent===text && button.dataset.label===original;
+  try{
+    await navigator.clipboard.writeText(text);
+    if(!active())return;
+    button.textContent=tr('Copied','已复制');
+  }catch(_){
+    if(!active())return;
+    const selection=window.getSelection(),range=document.createRange();
+    range.selectNodeContents(block);
+    selection.removeAllRanges();selection.addRange(range);
+    button.textContent=tr('Selected · copy manually','已选中，请手动复制');
+  }
+  setTimeout(()=>{if(active())button.textContent=original},1900);
+}
 function render(){
   const c=current(),b=c.bundle;
   document.documentElement.lang=tr('en','zh-CN');
@@ -152,6 +188,10 @@ function render(){
     put(r,'span',String(i+1).padStart(2,'0'),'n mono');
     const body=put(r,'div',null);
     put(body,'b',e.by+'   /   '+e.type+'   ·   '+e.id);
+    if(calls.has(c.id)&&c.key.evidence.includes(i+1)){
+      r.classList.add('cited');r.tabIndex=-1;
+      put(body,'span',tr('Cited in key','原判引用'),'cite-label');
+    }
     put(body,'p',e.text);
     put(body,'small',[e.task+' @ '+e.rev,...['executed_by','ref','file'].filter(k=>k in e).map(k=>k+' '+e[k])].join('   ·   '));
   });
@@ -159,8 +199,20 @@ function render(){
     const value=btn.dataset.choice;
     btn.textContent=action(value);
     btn.setAttribute('aria-pressed',String(calls.get(c.id)===value));
-    btn.onclick=()=>{calls.set(c.id,value);render();$('results').scrollIntoView({block:'nearest'})};
+    btn.onclick=()=>{calls.set(c.id,value);render();$('feedback').scrollIntoView({block:'center'})};
   });
+  $('check-title').textContent=tr('Check this log locally','在本地复查这份记录');
+  $('check-help').replaceChildren();
+  const repo=put($('check-help'),'a',tr('Get the Python tools','下载 Python 工具'));
+  repo.href='https://github.com/shizhen-yi/agent-handoff-check';repo.target='_blank';repo.rel='noopener';
+  $('check-help').append(tr('. Save the case JSON in the repository root and run this check with Python 3.9+.','。把本题 JSON 放在仓库根目录，用 Python 3.9 及以上版本执行。'));
+  $('replay-code').textContent='python3 handoff.py check handoff-'+c.id+'.json';
+  $('check-exit').textContent=tr('Exit 1 means the tool found something to review. Read the record before acting.','退出码 1 表示工具发现了待核实项，接手前仍需读原文。');
+  $('copy-check').textContent=tr('Copy command','复制命令');
+  $('copy-check').dataset.label=$('copy-check').textContent;
+  $('copy-check').onclick=e=>copyText(e.currentTarget,$('replay-code'));
+  $('save-bundle').textContent=tr('Save JSON','下载 '+c.id+' 数据');
+  $('save-bundle').onclick=()=>$('download').click();
   stats();results(c);
 }
 $('case').onchange=e=>move(e.target.value);
