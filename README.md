@@ -12,6 +12,22 @@ Another agent tried to send a proof to the binder. The local PDF opens. Can you 
 
 The Skill guides the review. The Python tools flag gaps and repeated events locally. You decide whether to act. The example is fictional and the tools never send the file.
 
+## Did anyone actually see the receipt?
+
+A release needs confirmation from the binder. The dashboard points to the handoff note. The note points back to the dashboard. Every ID exists. [Read the three rows](examples/refs/receipt_loop.json).
+
+From the repository root, run this optional check with Python 3.9 or later.
+
+```sh
+python3 trace_refs.py examples/refs/receipt_loop.json --row 1
+```
+
+The path is `1 -> 2 -> 3 -> 2`. Exit code **1** asks for review. Check the binder’s own receipt for this revision before releasing anything. The loop alone says nothing about delivery.
+
+Use `--row` for the one-based event position in your bundle. Add `--json` for positions and flags without names, IDs or text. The trace follows only explicit `ref` links. Exact replays point to the first occurrence. A missing or ambiguous reference stops the walk. A loop, another task or revision, or a file absent from the manifest also triggers review. Exit **0** means this path ended without those flags. Check conditions and authority separately. Exit **2** means invalid input.
+
+This is a separate diagnostic. The original checker, Skill and 24-case comparison remain unchanged.
+
 ## Try any of the 24 cases locally
 
 From the repository root, run one command with Python 3.9 or later. The sample data is already here.
