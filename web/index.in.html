@@ -36,6 +36,7 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 #local-check{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 #local-check pre{background:var(--white);border:1px solid var(--line);padding:11px;font-size:13px;white-space:pre-wrap;word-break:break-word}
 #local-check p{font-size:14px}#local-check .flex{gap:8px}
+@media(max-width:360px){#local-check pre{font-size:12px;padding:10px 8px}}
 #go-evidence{color:#fee2bb;text-underline-offset:4px;font-size:14px}
 </style>
 </head>
@@ -54,7 +55,7 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 <div id="local-check">
 <h3 id="check-title"></h3><p id="check-help"></p>
 <pre id="replay-code"></pre>
-<div class="flex"><button id="save-bundle"></button><button id="copy-check"></button></div>
+<div class="flex"><button id="copy-check"></button><button id="save-bundle"></button></div>
 <p id="check-exit"></p>
 </div>
 </aside>
@@ -201,13 +202,13 @@ function render(){
     btn.setAttribute('aria-pressed',String(calls.get(c.id)===value));
     btn.onclick=()=>{calls.set(c.id,value);render();$('feedback').scrollIntoView({block:'center'})};
   });
-  $('check-title').textContent=tr('Check this log locally','在本地复查这份记录');
+  $('check-title').textContent=tr('Read this case in your terminal','在终端里读这道题');
   $('check-help').replaceChildren();
-  const repo=put($('check-help'),'a',tr('Get the Python tools','下载 Python 工具'));
+  const repo=put($('check-help'),'a',tr('Get the repository','下载仓库'));
   repo.href='https://github.com/shizhen-yi/agent-handoff-check';repo.target='_blank';repo.rel='noopener';
-  $('check-help').append(tr('. Save the case JSON in the repository root and run this check with Python 3.9+.','。把本题 JSON 放在仓库根目录，用 Python 3.9 及以上版本执行。'));
-  $('replay-code').textContent='python3 handoff.py check handoff-'+c.id+'.json';
-  $('check-exit').textContent=tr('Exit 1 means the tool found something to review. Read the record before acting.','退出码 1 表示工具发现了待核实项，接手前仍需读原文。');
+  $('check-help').append(tr(' and run this in its root with Python 3.9+. All 24 cases are included.','，在根目录用 Python 3.9 及以上版本运行。仓库已含 24 道题。'));
+  $('replay-code').textContent='python3 try_case.py '+c.id+(zh?' --lang zh':'');
+  $('check-exit').textContent=tr('The reader shows numbered rows and findings. Decide for yourself. Save JSON only if you want the original log.','查看带行号的记录和核对提示，自己作判断。需要原始记录时再下载 JSON。');
   $('copy-check').textContent=tr('Copy command','复制命令');
   $('copy-check').dataset.label=$('copy-check').textContent;
   $('copy-check').onclick=e=>copyText(e.currentTarget,$('replay-code'));

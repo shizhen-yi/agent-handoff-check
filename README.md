@@ -12,15 +12,31 @@ Another agent tried to send a proof to the binder. The local PDF opens. Can you 
 
 The Skill guides the review. The Python tools flag gaps and repeated events locally. You decide whether to act. The example is fictional and the tools never send the file.
 
-## Check the same case locally
+## Try any of the 24 cases locally
 
-Download `handoff-T02.json` from the demo and save it in the repository root. With Python 3.9+ installed, run
+From the repository root, run one command with Python 3.9 or later. The sample data is already here.
 
 ```sh
+python3 try_case.py T02
+```
+
+Read the six rows. Is opening a local PDF enough evidence to retry the transfer? The reader marks repeated entries, missing confirmation and changes in who did the work. It leaves the decision to you. [Compare your call with three reviews](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02).
+
+Swap `T02` for any ID from `T01` to `T24`. Try `T13` next. A log can pass every structural check without proving the next step is authorized. Use `--lang zh` for Chinese notes. The original events stay in English.
+
+<details>
+<summary>Export the original JSON and check it separately</summary>
+
+Choose a fresh filename so the shell won't overwrite an existing file. The JSON contains only the handoff, with the same fields as the browser download.
+
+```sh
+python3 try_case.py T02 --json > handoff-T02.json
 python3 handoff.py check handoff-T02.json
 ```
 
-You should see three findings and exit code `1`. Row 6 repeats row 3, the receipt is missing, and the recorded performers differ. Read the highlighted rows to decide what to do. [See how three review methods handled 24 cases](eval/README.md).
+The reader exits 0 after displaying a case. The separate checker exits 1 for T02 because it found three items to review. Row 6 repeats row 3, the receipt is missing and the recorded performers differ. [Study method and results](eval/README.md).
+
+</details>
 
 ## Start a fresh handoff
 
