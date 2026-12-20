@@ -57,6 +57,13 @@ footer{justify-content:space-between;border-top:1px solid var(--line);margin-top
 <pre id="replay-code"></pre>
 <div class="flex"><button id="copy-check"></button><button id="save-bundle"></button></div>
 <p id="check-exit"></p>
+<div id="saved-check" hidden>
+  <p id="saved-info" role="status"></p>
+  <pre id="saved-code"></pre>
+  <button id="copy-saved"></button>
+  <p id="saved-result"></p>
+</div>
+<p><a id="trace-example"></a></p>
 </div>
 </aside>
 </div>
@@ -213,6 +220,16 @@ function render(){
   $('copy-check').dataset.label=$('copy-check').textContent;
   $('copy-check').onclick=e=>copyText(e.currentTarget,$('replay-code'));
   $('save-bundle').textContent=tr('Save JSON','下载 '+c.id+' 数据');
+  const name='handoff-'+c.id+'.json';
+  $('saved-check').hidden=!downloads.has(c.id);
+  $('saved-info').textContent=tr('Move '+name+' into the repository root. Adjust the filename if your browser renamed it.','把 '+name+' 放到仓库根目录。如浏览器改了文件名，请同步修改命令。');
+  $('saved-code').textContent='python3 trace_refs.py '+name+' --all';
+  $('copy-saved').textContent=tr('Copy file check','复制文件检查命令');
+  $('copy-saved').dataset.label=$('copy-saved').textContent;
+  $('copy-saved').onclick=e=>copyText(e.currentTarget,$('saved-code'));
+  $('saved-result').textContent=tr('Exit 1 means review. Exit 2 means invalid input. Even with 0, confirm permission and conditions.','退出码 1 表示需要复核，2 表示输入有误。即使为 0，也请核对条件和授权。');
+  $('trace-example').textContent=tr('Who actually saw the receipt? ↗','谁真的看过回执？ ↗');
+  $('trace-example').href='https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html'+(zh?'?lang=zh':'');
   $('save-bundle').onclick=()=>$('download').click();
   stats();results(c);
 }
@@ -220,10 +237,14 @@ $('case').onchange=e=>move(e.target.value);
 $('next').onclick=()=>move(DATA.cases[(DATA.cases.indexOf(current())+1)%DATA.cases.length].id);
 $('lang').onclick=()=>{zh=!zh;render()};
 $('stats').onclick=()=>{$('stats-panel').hidden=!$('stats-panel').hidden;$('stats').setAttribute('aria-expanded',String(!$('stats-panel').hidden))};
+const downloads=new Set();
 $('download').onclick=()=>{
   const c=current(),a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(c.bundle,null,2)],{type:'application/json'}));
   a.download='handoff-'+c.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  downloads.add(c.id);
+  $('saved-check').hidden=false;
+  $('saved-check').scrollIntoView({block:'center'});
 };
 window.addEventListener('hashchange',render);
 render();

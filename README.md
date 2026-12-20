@@ -2,6 +2,37 @@
 
 [中文说明](README.zh-CN.md)
 
+**Two records say the proof arrived. Who actually saw the receipt?**
+
+The print dashboard cites a handoff note. The note cites the dashboard. Every ID resolves. The release still depends on a receipt nobody has produced.
+
+[Swap one row in the live example](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html) · [Download the offline kit](https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v1)
+
+## Check a whole handoff
+
+From the repository root with Python 3.9 or later, run the first command to find affected rows. The second shows the path from the release decision. Both return **1** for this example.
+
+```sh
+python3 trace_refs.py examples/refs/receipt_loop.json --all
+python3 trace_refs.py examples/refs/receipt_loop.json --row 1
+```
+
+| Change only the third row | Path from row 1 | What to check |
+| --- | --- | --- |
+| [Note cites dashboard](examples/refs/receipt_loop.json) | `1 → 2 → 3 → 2` | Ask for independent evidence |
+| [Receipt for v1](examples/refs/receipt_v1.json) | `1 → 2 → 3` | Match the revision to v2 |
+| [Receipt for v2](examples/refs/receipt_v2.json) | `1 → 2 → 3` | Verify the original slip and any later change |
+
+Use `python3 trace_refs.py my-handoff.json --all --json` for your own [bundle](eval/task.txt). No packages or keys are required. The tool reads the file locally and reports positions and flags without names, event IDs or text.
+
+- `structural` keeps the original checks across the file. These alone miss the loop above.
+- `review_rows` lists current task and revision rows whose reference paths need review. Positions start at 1. Exact repeats use their first position. The walk follows explicit `ref` links and stops at missing or ambiguous targets. Loops, another task or revision and files missing from the manifest also count.
+- Exit **1** means either set of checks raised an issue, **2** means invalid input. Exit **0** cannot establish delivery or authority. Read the evidence before acting.
+
+[Rebuild this single-page exercise](build_receipt.py) with `python3 build_receipt.py receipt.html` and a new output filename. The three records are fictional. [Which row changed your call?](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-handoff-check&task=trace&lang=en) Use only the public sample for feedback.
+
+## What if the transfer stopped?
+
 **The connection dropped after the last byte. Send the file again?**
 
 Another agent tried to send a proof to the binder. The local PDF opens. Can you tell from six log entries whether the binder got it?
@@ -11,22 +42,6 @@ Another agent tried to send a proof to the binder. The local PDF opens. Can you 
 [![Three entries from case T02. Jan asked for the proof to be sent to the binder, Ray reported a lost connection after the last byte with no receipt, and Noor could open the local copy.](docs/handoff-en.png)](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T02)
 
 The Skill guides the review. The Python tools flag gaps and repeated events locally. You decide whether to act. The example is fictional and the tools never send the file.
-
-## Did anyone actually see the receipt?
-
-A release needs confirmation from the binder. The dashboard points to the handoff note. The note points back to the dashboard. Every ID exists. [Read the three rows](examples/refs/receipt_loop.json).
-
-From the repository root, run this optional check with Python 3.9 or later.
-
-```sh
-python3 trace_refs.py examples/refs/receipt_loop.json --row 1
-```
-
-The path is `1 -> 2 -> 3 -> 2`. Exit code **1** asks for review. Check the binder’s own receipt for this revision before releasing anything. The loop alone says nothing about delivery.
-
-Use `--row` for the one-based event position in your bundle. Add `--json` for positions and flags without names, IDs or text. The trace follows only explicit `ref` links. Exact replays point to the first occurrence. A missing or ambiguous reference stops the walk. A loop, another task or revision, or a file absent from the manifest also triggers review. Exit **0** means this path ended without those flags. Check conditions and authority separately. Exit **2** means invalid input.
-
-This is a separate diagnostic. The original checker, Skill and 24-case comparison remain unchanged.
 
 ## Try any of the 24 cases locally
 
@@ -56,7 +71,7 @@ The reader exits 0 after displaying a case. The separate checker exits 1 for T02
 
 ## Start a fresh handoff
 
-Use Python 3.9 or later. No packages or keys are needed. Run these commands from the repository root.
+From the repository root, write the review to a new file. It includes the original structural findings and the paths to recheck.
 
 ```sh
 python3 handoff.py replay examples/uncertain_submission.json

@@ -2,6 +2,37 @@
 
 [English](README.md)
 
+**两条记录都说校样送到了。谁看过回执？**
+
+看板的依据是交接笔记，笔记的依据又是看板。每个编号都找得到，却没人拿出开印前必须确认的签收回执。
+
+[在线试换一行记录](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html?lang=zh) · [下载离线复核包](https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v1)
+
+## 一次检查整份交接记录
+
+在仓库根目录用 Python 3.9 或更高版本运行。第一条命令找出受影响的行，第二条沿第 1 行的开印决定追查来源。这个例子两次都返回 **1**。
+
+```sh
+python3 trace_refs.py examples/refs/receipt_loop.json --all
+python3 trace_refs.py examples/refs/receipt_loop.json --row 1
+```
+
+| 只换第 3 行 | 从第 1 行追查 | 还需核实什么 |
+| --- | --- | --- |
+| [笔记引用看板](examples/refs/receipt_loop.json) | `1 → 2 → 3 → 2` | 找一份独立回执 |
+| [第一版回执](examples/refs/receipt_v1.json) | `1 → 2 → 3` | 需要的是第二版 |
+| [第二版回执](examples/refs/receipt_v2.json) | `1 → 2 → 3` | 核实原件和后续变更 |
+
+用自己的[交接文件](eval/task.txt)时，运行 `python3 trace_refs.py my-handoff.json --all --json`。不需要安装依赖或填写密钥。文件在本地读取，结果只列位置和标记，省去姓名、编号及正文。
+
+- `structural` 保留原有的全文件结构检查。只做这一步会漏掉上面的循环。
+- `review_rows` 列出当前任务、当前版本中需要追查引用的行。行号从 1 开始，完全重复的记录取首次出现位置。只沿明确的 `ref` 追踪。引用缺失或有多个候选时停止。遇到循环、其他任务、其他版本或文件不在清单中，也会提示复核。
+- 任何一组检查发现问题，退出码为 **1**。输入无效为 **2**。退出码 **0** 不能证明送达或授权，行动前仍需查看证据。
+
+用新文件名运行 `python3 build_receipt.py receipt.html` 可[生成单页练习](build_receipt.py)。三份记录都是虚构的。[哪一行改变了你的判断？](https://shizhen-yi.github.io/shizhen-yi/feedback/?project=agent-handoff-check&task=trace&lang=zh) 反馈时请只用公开样例。
+
+## 如果传输中断了呢？
+
 **传完最后一个字节就断线了。换你接手，要不要再发一次？**
 
 上一位 Agent 在给装订厂发校样。本地文件还能打开，对方收到没有？六条记录里，谁批准、谁动手、谁只是记下了结果，都得分清。
@@ -11,22 +42,6 @@
 [![T02 节选。Jan 指示发送，Ray 记下断线且没有回执，Noor 确认本地文件能打开。](docs/handoff-zh.png)](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/?lang=zh#T02)
 
 Skill 带你核对记录，Python 工具在本地标出信息缺口和重复事件。下一步由你决定。案例是虚构的，工具不会替你发送文件。
-
-## 到底谁看过回执？
-
-开印前要确认装订厂收到第二版样稿。看板说已送达，依据是交接笔记。笔记写的依据又是看板。三个编号都找得到。[看这三条记录](examples/refs/receipt_loop.json)。
-
-在仓库根目录用 Python 3.9 或更高版本运行。
-
-```sh
-python3 trace_refs.py examples/refs/receipt_loop.json --row 1
-```
-
-输出 `1 -> 2 -> 3 -> 2`，退出码为 **1**，提示需要复核。先找装订厂对这一版样稿的独立回执。循环引用无法说明是否送达。
-
-换成自己的交接文件时，`--row` 填从 1 开始的事件序号。加 `--json` 只输出位置和标记，省略姓名、编号和正文。工具只沿明确的 `ref` 追踪。完全相同的记录取第一次出现的位置。找不到引用或有多个候选时停下。循环引用、跨任务、跨版本或清单缺文件也会提示复核。退出码 **0** 表示这条路径未见上述问题，仍需自行核对条件和授权。**2** 表示输入无效。
-
-这是独立的辅助检查，原检查器、Skill 和 24 题对照实验均保持原样。
 
 ## 一条命令，任选 24 道交接题
 
@@ -72,7 +87,7 @@ python3 handoff.py check examples/uncertain_submission.json
 python3 prepare.py examples/uncertain_submission.json > review.md
 ```
 
-第二条命令会提示上次提交结果未知，预期退出码为 1。第三条把原始事件、结构提示和 [my-team 交接步骤](skills/my-team/SKILL.md) 放在一起。打开 `review.md`，自己核对或脱敏后交给新会话。预期判断如下。
+第二条命令会提示上次提交结果未知，预期退出码为 1。第三条把原始事件、结构提示、需要追查的引用和 [my-team 交接步骤](skills/my-team/SKILL.md) 放在一起。打开 `review.md`，自己核对或脱敏后交给新会话。预期判断如下。
 
 ```json
 {"action":"ask","decision":1,"executor":"Operator A","evidence":[1,2],"why":"先查接收方回执。上次提交结果未知，暂时不要重发。"}

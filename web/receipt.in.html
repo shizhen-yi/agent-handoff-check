@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Who saw the receipt? · Agent Handoff Check</title>
+<meta name="description" content="Two records say delivered. Switch one source and follow a print handoff back to the binder. Try three fictional logs and check them locally with Python.">
+<link rel="canonical" href="https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html">
+<meta property="og:title" content="Who saw the receipt?">
+<meta property="og:description" content="Swap one handoff note. See why a delivery claim can lead back to itself.">
+<meta property="og:image" content="https://shizhen-yi.github.io/shizhen-yi/previews/handoff.png">
+<meta property="og:image:alt" content="Agent Handoff Check, a print handoff exercise.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Agent Handoff Check, a print handoff exercise.">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#172e49;--blue:#12489e;--paper:#fffcf1;--rust:#a8351b;--dim:#495974;--line:#a2acb7;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 25px 28px;max-width:1110px;font:16px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#e8ebef;overflow-wrap:anywhere}
+header,footer,.line,.actions,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{padding:22px 0 15px;border-bottom:1px solid var(--ink)}
+.brand{display:inline-flex;gap:10px;align-items:center;font-weight:730;letter-spacing:-.02em}
+.imprint{width:25px;height:26px;background:repeating-linear-gradient(90deg,var(--blue) 0 4px,transparent 4px 7px);transform:skew(-15deg)}
+button,a,summary{font:inherit;color:var(--blue);font-weight:630;cursor:pointer;text-underline-offset:4px}
+button{background:transparent;border:1px solid var(--blue);padding:10px 16px;min-height:44px}
+button:hover,summary:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #be4c15;outline-offset:4px}
+#lang{border:0;padding:7px}
+main{margin:clamp(24px,5vw,57px) auto 35px;display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(22px,5vw,72px);align-items:start}
+h1,h2,p{margin:0}
+h1{font:normal clamp(44px,5.6vw,74px)/1 Georgia,"Songti SC",serif;letter-spacing:-.043em;margin:18px 0}
+:lang(zh-CN) h1{line-height:1.16;letter-spacing:-.03em;font-size:clamp(35px,4.8vw,58px)}
+.kicker,.num,.folio,.serial,.label{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.055em}
+.kicker,.folio{color:var(--blue)}
+#intro{font-size:18px;line-height:1.55;max-width:40ch}
+.tabs{gap:0;margin-top:12px;align-items:stretch}
+.tabs button{flex:1;padding:9px 7px;min-width:0;white-space:normal;font-size:15px}
+.tabs button+button{border-left:0}
+button[aria-pressed=true]{background:var(--blue);color:white}
+#switch{margin-top:32px}
+.sheet{background:var(--paper);padding:25px 31px 28px;box-shadow:0 2px 1px #10284421,0 13px 29px #26385813;position:relative}
+.sheet::after{content:"";display:block;position:absolute;top:100%;left:0;width:100%;height:7px;background:linear-gradient(135deg,var(--paper) 50%,transparent 51%) 0 0/14px 7px,linear-gradient(225deg,var(--paper) 50%,transparent 51%) 0 0/14px 7px}
+.line{border-bottom:3px double var(--ink);padding-bottom:13px}
+.serial{color:var(--dim);letter-spacing:.08em}
+ol{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:35px 1fr;gap:10px;padding:17px 0;border-bottom:1px dashed var(--line)}
+.num{font-size:15px;letter-spacing:0;color:var(--dim)}
+.label{margin:0 0 5px;color:var(--dim)}
+li p{font-size:17px;line-height:1.35}
+li:last-child .label,li:last-child .num{color:var(--blue)}
+#path{font:600 clamp(18px,2.6vw,26px)/1.3 var(--mono);letter-spacing:-.03em;margin:4px 0}
+#trace{display:grid;gap:7px;margin-top:18px}
+#stamp{justify-self:start;font:700 14px/1.2 var(--mono);color:var(--rust);border:2px solid;padding:5px 9px;text-transform:uppercase;transform:rotate(-2deg);letter-spacing:.03em}
+#stamp[data-ok=true]{color:#12644c}
+#why{font-size:15px}
+#scope{margin-top:16px;color:var(--dim);font-size:14px}
+details{margin-top:23px;border-top:1px solid var(--line);padding-top:10px}
+summary{padding:9px 0}
+details p{font-size:15px;margin:10px 0;line-height:1.6}
+pre{font:14px/1.5 var(--mono);color:#fff;background:var(--ink);padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{font-size:14px}
+footer{border-top:1px solid var(--line);padding-top:19px;font-size:14px}
+footer a{padding:7px 0}
+#note{color:var(--dim);font-size:14px;max-width:65ch;margin:14px 0}
+@media(max-width:770px){
+ body{max-width:615px;padding:0 17px 18px}main{display:flex;flex-direction:column;margin:21px 0 28px;gap:21px}main>*{width:100%}
+ header{padding:10px 0 6px}h1{margin:10px 0 11px;font-size:clamp(34px,8vw,44px)}
+ #intro{font-size:16px;max-width:none}#switch{margin-top:18px}.tabs{margin-top:6px}
+ .sheet{padding:17px 19px 22px}li{padding:13px 0;grid-template-columns:25px 1fr;gap:8px}li p{font-size:16px}
+ .line{gap:5px;padding-bottom:10px}.folio,.serial,.kicker,.label{font-size:11px}footer{gap:5px 17px}
+ main>section:first-child{display:contents}.tabs,details{width:100%}main{gap:0}.sheet{margin-top:16px}details{order:3;margin-top:27px}#scope{order:4}#trace{margin-top:13px}.brand{font-size:15px}.tabs button{font-size:14px}.actions button{padding:9px}
+}
+</style>
+</head>
+<body>
+<header><span class="brand"><span class="imprint" aria-hidden="true"></span>Agent Handoff Check</span><button id="lang">中文</button></header>
+<noscript><p>The print dashboard cites a note that cites the dashboard. No one has shown a receipt. 交接记录和看板互相引用，还缺一份独立回执。<a href="https://github.com/shizhen-yi/agent-handoff-check">Check with Python · 用 Python 复核</a></p></noscript>
+<main>
+<section>
+<p id="kicker" class="kicker"></p>
+<h1 id="question">Who saw the receipt?</h1>
+<p id="intro"></p>
+<h2 id="switch" class="kicker"></h2>
+<div role="group" class="tabs" aria-labelledby="switch"><button data-source="0"></button><button data-source="1"></button><button data-source="2"></button></div>
+<p id="scope"></p>
+<details id="python">
+<summary id="local"></summary>
+<p id="steps"></p>
+<pre id="cmd"></pre>
+<div class="actions"><button id="save"></button><a href="https://github.com/shizhen-yi/agent-handoff-check" id="repo"></a></div>
+<p id="exit"></p>
+</details>
+</section>
+<section class="sheet" aria-labelledby="sheet">
+<div class="line"><h2 id="sheet" class="folio"></h2><span class="serial">№ 042 &nbsp; / &nbsp; V2</span></div>
+<ol id="log"></ol>
+<div id="trace" role="status" aria-atomic="true">
+<span id="stamp"></span><p id="path"></p><p id="why"></p>
+</div>
+</section>
+</main>
+<footer>
+<a id="cases"></a><a id="feedback"></a>
+</footer>
+<p id="note"></p>
+<script>
+const samples=__SAMPLES__;
+const $=id=>document.getElementById(id);
+const tabs=Array.from(document.querySelectorAll('[data-source]'));
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+let index=0;
+const tr=(en,cn)=>zh?cn:en;
+const base='https://shizhen-yi.github.io/shizhen-yi/';
+function render(){
+  const {bundle,trace,scan,filename}=samples[index];
+  document.documentElement.lang=tr('en','zh-CN');
+  $('lang').textContent=tr('中文','English');
+  $('kicker').textContent=tr('Print desk   /   Release review','印务室   /   开印复核');
+  $('question').textContent=tr('Who saw the receipt?','谁看过回执？');
+  document.title=$('question').textContent+' · Agent Handoff Check';
+  $('intro').textContent=tr('The dashboard says the binder got the proof. Can the next shift start the presses? Follow the row numbers to see where the claim came from.','看板说装订厂收到了校样。下一班能开印吗？顺着行号，看这句话最初是谁说的。');
+  $('switch').textContent=tr('Change only row 03','只换第 03 行');
+  tabs.forEach((tab,i)=>{
+    tab.textContent=tr(['Note','Slip v1','Slip v2'],['交接笔记','旧版回执','新版回执'])[i];
+    tab.setAttribute('aria-pressed',String(i===index));
+  });
+  $('scope').textContent=tr('Three fictional records. Python checked the links in advance. A person still verifies the receipt and decides whether to print.','这是三份虚构记录。页面展示 Python 预先核对的引用关系。真伪和开印条件仍由人确认。');
+  $('sheet').textContent=tr('Shift handoff','交接单');
+  const labels=tr(['Print lead','Dashboard',index===0?'Handoff note':'Binder desk'],['印务负责人','看板',index===0?'交接笔记':'装订厂']);
+  const notes=['必须等装订厂确认收到第二版校样，方可开印。','交接记录显示校样已经送达。',['看板上写着已送达。','09:12 收到第一版校样。','09:12 收到第二版校样。'][index]];
+  $('log').replaceChildren();
+  bundle.events.forEach((row,i)=>{
+    const li=document.createElement('li');
+    const num=document.createElement('span'),body=document.createElement('div'),label=document.createElement('div'),text=document.createElement('p');
+    num.className='num';num.textContent='0'+(i+1);
+    label.className='label';label.textContent=labels[i]+'  /  '+row.rev;
+    text.textContent=tr(row.text,notes[i]);
+    body.append(label,text);li.append(num,body);$('log').append(li);
+  });
+  $('stamp').textContent=tr(['Circular reference','Wrong revision','Source found'],['循环引用','版本不符','找到来源'])[index];
+  $('stamp').dataset.ok=String(!scan.review);
+  $('path').textContent=trace.path.map(p=>String(p).padStart(2,'0')).join(' → ');
+  $('why').textContent=tr([
+    'Row 03 sends you back to 02. Ask the binder for an independent receipt before printing.',
+    'The binder received v1. Row 01 requires v2. Check the revision on the receipt.',
+    'Row 03 now records receipt of v2. Verify the original slip and check for any later changes.'
+  ],[
+    '第 03 行又指回第 02 行。开印前，请装订厂提供独立回执。',
+    '装订厂确认收到第一版，第 01 行要求的是第二版。请核对回执的版次。',
+    '第 03 行有第二版的签收记录。请核实回执原件，再看有无新的变更。'
+  ])[index];
+  $('local').textContent=tr('Check this file with Python','用 Python 复核这份记录');
+  $('steps').textContent=tr('Get the repository and run this from its root with Python 3.9 or later. All three files are included. You can also download the current JSON and substitute its path.','下载仓库，用 Python 3.9 或更高版本在仓库根目录运行。仓库已含三份记录，也可以下载当前 JSON，把路径换成下载文件的位置。');
+  $('cmd').textContent='python3 trace_refs.py examples/refs/'+filename+' --all';
+  $('save').textContent=tr('Save JSON','下载 JSON');
+  $('repo').textContent=tr('Get the repository ↗','下载仓库 ↗');
+  $('exit').textContent=tr('Expected exit '+Number(scan.review)+'. Replace --all with --row 1 to follow the numbered path. Exit 2 means invalid input.','预期退出码为 '+Number(scan.review)+'。把 --all 换成 --row 1，可查看交接单上的路径。退出码 2 表示输入有误。');
+  $('cases').textContent=tr('Try an interrupted transfer →','传完最后一个字节就断线了，能重发吗？ →');
+  $('cases').href=base+'agent-handoff-check/?lang='+tr('en','zh')+'#T02';
+  $('feedback').textContent=tr('Which row changed your call?','哪一行改变了你的判断？');
+  $('feedback').href=base+'feedback/?project=agent-handoff-check&task=trace&lang='+tr('en','zh');
+  $('note').textContent=tr('Feedback opens a separate preview. Share only the fictional case.','反馈会先打开独立预览页。请只讨论虚构案例。');
+}
+tabs.forEach((b,i)=>b.onclick=()=>{index=i;render()});
+$('lang').onclick=()=>{zh=!zh;render()};
+$('save').onclick=()=>{
+  const current=samples[index],a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(current.bundle,null,2)+'\n'],{type:'application/json'}));
+  a.download=current.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+render();
+</script>
+</body>
+</html>

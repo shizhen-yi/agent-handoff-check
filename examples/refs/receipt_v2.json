@@ -1,0 +1,35 @@
+{
+  "project": "Studio proof",
+  "target": "release",
+  "revision": "v2",
+  "goal": "Release the print run",
+  "files": [],
+  "events": [
+    {
+      "id": "decision",
+      "task": "release",
+      "rev": "v2",
+      "type": "approve",
+      "by": "Kai",
+      "text": "Release only after the binder confirms receipt of proof v2.",
+      "ref": "dashboard"
+    },
+    {
+      "id": "dashboard",
+      "task": "release",
+      "rev": "v2",
+      "type": "note",
+      "by": "Uma",
+      "text": "Delivered, according to the handoff note.",
+      "ref": "handoff"
+    },
+    {
+      "id": "handoff",
+      "task": "release",
+      "rev": "v2",
+      "type": "note",
+      "by": "Binder desk",
+      "text": "We received proof v2 at 09:12."
+    }
+  ]
+}

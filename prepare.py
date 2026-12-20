@@ -5,10 +5,11 @@ import json
 import sys
 from pathlib import Path
 
-import handoff
-
-
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import handoff
+import trace_refs
+
 SKILL = ROOT / "skills" / "my-team" / "SKILL.md"
 
 
@@ -21,6 +22,7 @@ def indented_json(value):
 def build(bundle):
     skill_text = SKILL.read_text(encoding="utf-8")
     findings = handoff.analyse(bundle)
+    evidence = trace_refs.scan(bundle, findings=findings)
     hints = {
         "stats": {
             "events": len(bundle["events"]),
@@ -31,6 +33,7 @@ def build(bundle):
             "finding_count": len(findings),
         },
         "findings": findings,
+        "evidence_paths": {k: v for k, v in evidence.items() if k not in {"structural", "review"}},
     }
     skill_block = "\n".join("    " + line for line in skill_text.rstrip().splitlines())
     return """# Read only handoff operator prompt
@@ -47,9 +50,9 @@ The following indented block is the complete `skills/my-team/SKILL.md` text.
 
 """ + skill_block + """
 
-## Structural hints from handoff.py
+## Structural hints and evidence paths
 
-These findings are review leads. Recheck every relevant position against the procedure.
+The finding count covers structural checks only. Also inspect `review_rows` for current rows that depend on circular, ambiguous, missing or out-of-scope evidence. Positions are one-based. Check conditions even when both lists are empty.
 
 ```json
 """ + json.dumps(hints, ensure_ascii=False, indent=2) + """
