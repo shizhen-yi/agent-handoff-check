@@ -6,7 +6,21 @@
 
 看板的依据是交接笔记，笔记的依据又是看板。每个编号都找得到，却没人拿出开印前必须确认的签收回执。
 
-[在线试换一行记录](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html?lang=zh) · [下载离线复核包](https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v1)
+[在线试换一行记录](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html?lang=zh) · [下载离线复核包](https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v2)
+
+## 两份 proof.txt，送印哪一份？
+
+[在线试四种情况](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/copies.html?lang=zh) · [看导出记录](examples/copies/B/receipt.json) · [换成自己的文件](docs/copies.md)
+
+编辑要第二稿。两份文件都占 19 字节，旧稿写着 NORTH，新稿写着 SOUTH。拿旧稿和旧稿的记录一起核对，摘要完全相同。为什么还得拦下来？
+
+```sh
+python3 verify_copy.py examples/copies/handoff.json --row 1 --receipt examples/copies/B/receipt.json --copy examples/copies/A/proof.txt --json
+```
+
+在仓库或解压目录运行，会得到 `different_bytes`，退出码为 1。只把 `A/proof.txt` 改为 `B/proof.txt`，退出码变为 0。请使用导出时独立保存的记录。内容一致以后，还要另查授权与签收。
+
+[新版 Skill](skills/my-team/SKILL.md) 要求引出两次导出的记录。[8 道新题](eval/copies/README.md)中，两版都选对了所有下一步。旧版有两题漏引证据，一题选错决定依据。新版这次补齐了三处。
 
 ## 一次检查整份交接记录
 
@@ -104,6 +118,8 @@ python3 prepare.py examples/uncertain_submission.json > review.md
 复制 [my-team 目录](skills/my-team) 到宿主支持的空闲技能位置，或把 [SKILL.md](skills/my-team/SKILL.md) 和一份记录交给新会话。已有同名 Skill 时直接用 `review.md`，可保留原安装。
 
 ## 三组盲测
+
+以下是用[旧版指令](eval/locked/skills/my-team/SKILL.md)完成的历史评测。
 
 三种做法从初稿起都是 24/24。换会话复核的平均耗时为 26.9 秒，同材料自查为 20.6 秒。这组短记录配了详细规则，无法区分三组准确率。独立复核留作可选步骤。
 

@@ -1,5 +1,7 @@
 # Does a fresh reviewer catch more handoff errors?
 
+Replay uses the original Skill, task and plan under [locked](locked) with the original manifest hashes. Install only the [current Skill](../skills/my-team/SKILL.md). A separate [eight-case exercise](copies/README.md) compares the earlier and revised guidance.
+
 [Try a case](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/#T10) · [Score file](results.json) · [Raw replies](data/answers.json) · [中文说明](../README.zh-CN.md)
 
 **We observed no accuracy gain.** All three approaches passed every case, even at draft time. The second agent had no scored mistakes to fix. This small test has a ceiling effect. It cannot establish whether the approaches work equally well on longer projects.

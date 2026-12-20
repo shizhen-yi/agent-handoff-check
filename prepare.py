@@ -52,7 +52,7 @@ The following indented block is the complete `skills/my-team/SKILL.md` text.
 
 ## Structural hints and evidence paths
 
-The finding count covers structural checks only. Also inspect `review_rows` for current rows that depend on circular, ambiguous, missing or out-of-scope evidence. Positions are one-based. Check conditions even when both lists are empty.
+The finding count covers structural checks only. Also inspect `review_rows` for current rows that depend on circular, ambiguous, missing, out-of-scope or same-name evidence. Each group in `reused_files` lists claims on one filename. Ask which export produced the copy and verify it against an independently preserved record. A name alone cannot settle this. Positions are one-based. Check conditions even when both lists are empty.
 
 ```json
 """ + json.dumps(hints, ensure_ascii=False, indent=2) + """

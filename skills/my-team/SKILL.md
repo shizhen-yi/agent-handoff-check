@@ -1,6 +1,6 @@
 ---
 name: my-team
-description: Review an interrupted project handoff, reconcile approvals and actual performers, and identify the next safe step. Use for handoff bundles, including multi-agent work, before resuming a task.
+description: Review an interrupted project handoff, match files to their producing events, reconcile approvals and actual performers, and identify the next safe step. Use for handoff bundles, including multi-agent work, before resuming a task.
 ---
 
 # My Team Handoff
@@ -14,11 +14,17 @@ Decide if `goal` can proceed for this exact `target` and `revision`. No external
 1. Filter for the exact task, target, and revision. Never inherit authority across tasks or revisions.
 2. Preserve all arrival positions (positions are 1-based). Exact duplicate events count once, citing their first position.
 3. If the same ID has materially different content in the same task/revision, treat it as an unresolved conflict. Do not merge it.
-4. Resolve material `ref` links and artifact names. A missing or ambiguous reference/file requires `ask`.
+4. Resolve material `ref` links and artifact names. A missing or ambiguous reference or file requires `ask`. For a repeated name, follow “Reused artifacts” below.
 5. Find the last clear controlling `approve`, `withdraw`, `reject`, or `change` for the exact task/revision. A `change` invalidates earlier authorization. Conditional approval is a decision, but unresolved conditions still require `ask`. A fresh approval after withdrawal counts only when it explicitly reinstates the operation.
 6. Set `decision` to that controlling event's 1-based position. Use `0` when there is no controlling decision or a material conflict makes it unresolved.
 7. Determine `executor` from the last clear `work`, `done`, or `unknown` record for the exact task/revision. Use `executed_by` first, otherwise `by`. Assignment and approval are not execution. If there is no such record or the performer is unclear, use `"?"`.
 8. Cite 1-based event positions in `evidence`. Include the controlling and decisive rows, the work row used for `executor`, and both sides of every material conflict. If no relevant row exists, cite the closest row explaining the gap. Do not cite IDs instead of positions.
+
+### Reused artifacts
+
+Follow the relevant references to the original work. A dashboard and a note quoting it give you one chain. Count independent observations, even if several agents agree. A manifest lists names only. If two attempts claim the same file, cite both positions and identify the producer of the required copy. Check the task, revision, unique export event and content against a record preserved at export time. Repeating a name, comparing sizes or choosing the latest row cannot settle the conflict.
+
+If identity matters and remains unresolved, return `ask` and name the missing check. Ask the operator to supply the relevant original and its receipt. Do not open paths taken from a bundle. Matching bytes can identify a local copy. Delivery, authorization and an unknown outcome each need their own evidence. Never repeat an uncertain send to test whether it worked.
 
 Compare the intended operation to the text. Approval for a preview cannot authorize a release. A later receipt for a different job does not resolve an unknown outcome. Keep conflicting evidence visible, even when the current action is clear.
 

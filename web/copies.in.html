@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-__STYLE__'; script-src 'sha256-__SCRIPT__'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Which proof.txt? · Agent Handoff Check</title>
+<meta name="description" content="Two exports, the same filename and the same length. Inspect four local checks before handing the job to the next agent.">
+<style>
+:root{color-scheme:dark;--bg:#101527;--line:#3e4865;--ink:#f8f8ff;--muted:#b8c2df;--blue:#8bdef9;--orange:#ff9786;--mint:#8ae7c0;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{width:min(1060px,92%);margin:0 auto;padding:22px 0 64px}
+a{color:var(--blue);text-underline-offset:4px}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding-bottom:14px;letter-spacing:.06em;font:600 14px var(--mono)}
+nav a{color:inherit;text-decoration:none}
+nav strong{color:var(--blue)}
+h1{font-weight:620;letter-spacing:-.045em;font-size:clamp(2.05rem,5vw,3.65rem);line-height:1.17;margin:.51em 0 .23em;text-wrap:balance}
+h2{font-size:1.2rem;line-height:1.32;margin:.35em 0}
+p{margin:.5em 0;color:var(--muted);max-width:78ch;text-wrap:pretty}
+button,.button{color:inherit;background:none;border:1px solid var(--line);font:inherit;font-size:.96rem;min-height:44px;border-radius:4px;padding:.55em 1em;text-decoration:none;cursor:pointer}
+button:hover,a.button:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);margin:1.45rem 0 0;gap:4px}
+.modes button{display:flex;align-items:center;gap:.7rem;background:#1c2543;text-align:left;padding:.8rem 1rem;border:0;border-bottom:3px solid var(--line);border-radius:4px 4px 0 0;font-weight:580}
+.modes button:before{content:attr(data-num);font:13px var(--mono);opacity:.8}
+.modes button:hover{border-bottom-color:var(--blue)}
+.modes [aria-pressed=true]{background:#ccf2ff;color:#101527;border-color:#66d8ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#141c33}
+.sheet{padding:clamp(16px,2.5vw,30px);min-width:0}
+.sheet+.sheet{border-left:1px dashed #687da3}
+small{font:600 .81rem/1.5 var(--mono);letter-spacing:.075em;color:var(--blue)}
+.file{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;margin-top:16px;align-items:center}
+.stamp{display:grid;place-items:center;line-height:1.2;position:relative;width:56px;height:66px;font:600 28px var(--mono);background:#ccf2ff;color:#101527;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%)}
+.stamp:before{position:absolute;top:0;right:0;width:16px;height:15px;background:#5c97bb;content:''}
+.file b{font:600 1.25rem var(--mono);overflow-wrap:anywhere}
+.file span{display:block;font:14px/1.6 var(--mono);color:var(--muted)}
+.digest{margin-top:1rem;font:14px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--muted)}
+.digest strong{color:var(--ink)}
+.alert strong,#result{color:var(--orange)}
+.match #result,.match .digest strong{color:var(--mint)}
+#status{border-left:4px solid var(--orange);padding:8px 20px;margin:22px 0}
+.match #status{border-left-color:var(--mint)}
+#status p{color:var(--ink)}
+#status .boundary{color:var(--muted);font-size:.94rem}
+#result{font-size:1.32rem}
+.label{font:14px var(--mono);color:var(--muted)}
+#steps{color:var(--blue);font:15px var(--mono);white-space:nowrap}
+details{border-block:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:600}
+.downloads{display:flex;gap:12px;flex-wrap:wrap;margin:1rem 0}
+input{max-width:100%;width:100%;font-size:1rem}
+input::file-selector-button{background:#ccf2ff;color:#101527;border:0;min-height:44px;padding:8px 16px;font-size:1rem;margin-right:14px;border-radius:4px}
+output{display:block;font-weight:600;margin-top:1rem;color:var(--blue)}
+pre{font:14px/1.6 var(--mono);background:#080e1f;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{font-size:.92rem;margin-top:20px}
+@media(max-width:690px){main{padding-top:14px}nav{font-size:.75rem}.modes{grid-template-columns:1fr 1fr;margin-top:18px}.modes button{font-size:.88rem;gap:7px;padding:10px}.grid{grid-template-columns:1fr}.sheet+.sheet{border:0;border-top:1px dashed var(--line)}.sheet{padding:12px 15px}.file{gap:12px;margin-top:6px}.stamp{height:48px;width:41px;font-size:23px}.digest{margin-top:.4rem;font-size:13px}.file b{font-size:1rem}#status{padding:4px 12px;margin:17px 0}.label{font-size:12px}#result{font-size:1.15rem}body{font-size:16px}small{font-size:.73rem}}
+</style></head>
+<body><main>
+<nav><a href="https://github.com/shizhen-yi/agent-handoff-check"><strong>↳</strong> AGENT HANDOFF CHECK</a><button type="button" id="lang">中文</button></nav>
+<h1 id="title">Which proof.txt goes to print?</h1>
+<p id="intro">Two exports share a name and a size. The editor asked for B. Compare the record with the copy you have.</p>
+<div class="modes" role="group" aria-label="Examples"><button data-num="01">Old copy</button><button data-num="02">Old pair</button><button data-num="03">Missing copy</button><button data-num="04">Right copy</button></div>
+<div class="grid">
+<div class="sheet"><small id="kept"></small>
+<div class="file"><div class="stamp" id="export"></div><div><b>proof.txt</b><span id="issuer"></span></div></div>
+<div class="digest">SHA-256　<strong id="expected"></strong></div></div>
+<div class="sheet"><small id="found"></small>
+<div class="file"><div class="stamp" id="copy"></div><div><b id="file"></b><span id="bytes"></span></div></div>
+<div class="digest">SHA-256　<strong id="actual"></strong></div></div>
+</div>
+<div id="status" role="status" aria-live="polite">
+<div class="row"><h2 id="result"></h2><span id="steps"></span></div>
+<p id="why"></p><p class="boundary" id="boundary"></p></div>
+<details id="test"><summary id="try"></summary>
+<p id="how"></p>
+<div class="downloads"><button id="saveA"></button><button id="saveB"></button><button id="saveReport"></button></div>
+<label for="chosen" id="choose"></label>
+<input id="chosen" type="file">
+<output id="answer" for="chosen"></output>
+<p id="privacy"></p>
+</details>
+<div class="row"><h2 id="shell"></h2><span class="label" id="exit"></span></div>
+<p id="lead"></p>
+<pre id="command"></pre>
+<p id="leak"></p>
+<footer><a id="kit" href="https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v2"></a><a id="older"></a><a id="feedback"></a></footer>
+<noscript>Enable JavaScript to compare the fictional examples. 启用 JavaScript 后可复核虚构记录。</noscript>
+</main>
+<script>
+'use strict';
+const data=__TRACES__;
+const $=id=>document.getElementById(id);
+let zh=new URLSearchParams(location.search).get('lang')==='zh',mode=0,checked='',turn=0;
+const t=(en,cn)=>zh?cn:en;
+const buttons=[...document.querySelectorAll('[data-num]')];
+function answer(){
+ $('answer').textContent=({
+  ok:t('Matches the 19 bytes of export B.','与导出 B 的 19 字节一致。'),
+  other:t('Different bytes. Keep the file and ask for B.','内容不同。保留这份文件，并索取 B。'),
+  unavailable:t('This browser could not read the file or run SHA-256. Try the Python command.','浏览器未能读取文件或运行 SHA-256，请用下方 Python 命令。'),
+  busy:t('Comparing…','核对中…')
+ })[checked]||'';
+}
+function render(){
+ const item=data.rows[mode],rec=data.records[item.receipt],copy=data.proofs[item.file],out=item.result;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.title=$('title').textContent=t('Which proof.txt goes to print?','两份 proof.txt，该送哪一份？');
+ $('lang').textContent=t('中文','English');
+ $('intro').textContent=t('Both exports are 19 bytes. The editor asked for B. Two agents repeat that request, but which copy is here?','两次导出都是 19 字节。编辑指定了 B，两名 Agent 都转述了这件事。手边这份究竟是哪一次导出的？');
+ document.querySelector('.modes').setAttribute('aria-label',t('Examples','对照案例'));
+ buttons.forEach((b,i)=>{
+   b.textContent=t(['Old copy','Old pair','Missing copy','Right copy'],['拿到旧文件','两份都旧','文件丢失','对应副本'])[i];
+   b.setAttribute('aria-pressed',String(i===mode));
+ });
+ $('kept').textContent=t('EXPORT RECORD','独立保存的导出记录');
+ $('found').textContent=t('LOCAL COPY','手边的副本');
+ $('export').textContent=item.receipt;
+ $('issuer').textContent=rec.event+' · '+t('row ','第 ')+(item.receipt==='A'?'04':'05')+t('',' 行');
+ $('expected').textContent=rec.sha256.slice(0,16)+'…';
+ $('copy').textContent=item.file||'?';
+ $('file').textContent=copy?'proof.txt':t('Unavailable','找不到文件');
+ $('bytes').textContent=copy?copy.trim()+' · 19 B':t('Name still listed','清单仍保留文件名');
+ $('actual').textContent=copy?data.records[item.file].sha256.slice(0,16)+'…':'—';
+ document.querySelector('main').className=out.matched?'match':'';
+ $('result').textContent=t(['Same name, different bytes','They agree on the wrong export','A listing without a file','Local copy matches B'],['同名，内容不同','两者吻合，却都属于 A','清单有名，文件不在','本地副本与 B 一致'])[mode];
+ $('why').textContent=t([
+   'The record says B. The copy still says NORTH. Keep it and request the SOUTH export.',
+   'Even the full digests agree. The approval cites row 05, while this record belongs to row 04.',
+   'Both agents cite row 05. Neither can supply the file. Ask the exporter for the original.',
+   'The record names row 05 and the full file matches. Ask the editor to verify the record before sending.'
+ ],[
+   '记录指向 B，手边文件却写着 NORTH。保留旧件，请导出人提供 SOUTH 版本。',
+   '即使完整摘要也一致，这份记录仍属于第 04 行。批准条件要求的是第 05 行。',
+   '两名 Agent 都引用第 05 行，却都拿不出文件。请导出人补原件。',
+   '记录指向第 05 行，副本内容也一致。送出前仍请编辑核实这份记录。'
+ ])[mode];
+ $('boundary').textContent=t('A local match cannot show who received the file or who can send it.','本地比对无法证明对方已签收，也无法授予发送权限。');
+ $('steps').textContent=out.path.map(p=>String(p).padStart(2,'0')).join(' → ');
+ $('try').textContent=t('Try the two 19-byte files on this device','下载两份 19 字节样件，在本机实测');
+ $('how').textContent=t('Save A or B. Choose that file below. This separate check always compares with B, even if you rename your download.','下载 A 或 B，再选择刚刚下载的文件。此处始终与 B 比较，改名也能核对。');
+ $('saveA').textContent=t('Save A ↓','下载 A ↓');$('saveB').textContent=t('Save B ↓','下载 B ↓');
+ $('saveReport').textContent=t('Save case JSON ↓','导出当前案例 ↓');
+ $('choose').textContent=t('Select a sample to compare with B','选择一份样件，与 B 比较');
+ $('privacy').textContent=t('The browser compares locally. Only the fictional example is in the JSON.','浏览器只在本地比对。导出的 JSON 只含虚构案例。');
+ $('shell').textContent=t('Reproduce this check','在本机复现');
+ $('exit').textContent='Python · '+(out.flags[0]||'matched')+' · exit '+Number(!out.matched);
+ $('lead').textContent=t('Run from the extracted kit. The four saved results above come from Python. The display shortens the digests. The checks use all 64 characters.','在解压目录运行。上方四种结果来自 Python 实测。页面缩写了摘要，程序核对全部 64 位字符。');
+ const base='examples/copies/';
+ $('command').textContent='python3 verify_copy.py '+base+'handoff.json --row 1 --receipt '+base+item.receipt+'/receipt.json --copy '+base+(item.file||'missing')+'/proof.txt --json';
+ $('leak').textContent=t('Use a record preserved at export time. A new digest of the questionable file would only confirm the file against itself.','请使用导出时独立留存的记录。事后给可疑文件现算摘要，只能证明它和自己一样。');
+ $('kit').textContent=t('Get the offline kit ↗','下载离线工具包 ↗');
+ const url='https://shizhen-yi.github.io/shizhen-yi/';
+ $('older').href=url+'agent-handoff-check/receipt.html'+(zh?'?lang=zh':'');
+ $('older').textContent=t('Trace the circular reference →','再查一条循环引用 →');
+ $('feedback').href=url+'feedback/?project=agent-handoff-check&task=copy&lang='+t('en','zh');
+ $('feedback').textContent=t('Tell us which case was unclear →','哪一处没讲清楚？→');
+ answer();
+}
+$('lang').onclick=()=>{zh=!zh;render()};
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+function save(text,name){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));
+ a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+for(const key of ['A','B'])$('save'+key).onclick=()=>save(data.proofs[key],'proof-'+key+'.txt');
+$('saveReport').onclick=()=>save(JSON.stringify(data.rows[mode],null,2)+'\n','copy-case-'+(mode+1)+'.json');
+$('chosen').onchange=async e=>{
+ const id=++turn,file=e.target.files[0];
+ if(!file){checked='';answer();return}
+ checked='busy';answer();
+ try{
+   let result='other';
+   if(file.size===19){
+     const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+     const hex=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+     result=hex===data.records.B.sha256?'ok':'other';
+   }
+   if(id===turn)checked=result;
+ }catch{if(id===turn)checked='unavailable'}
+ answer();
+};
+render();
+</script>
+</body></html>

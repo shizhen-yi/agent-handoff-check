@@ -19,6 +19,7 @@ class _Index:
         self.current = set()
         self.absent = set()
         files = set(bundle["files"])
+        claims = {}
         for item in handoff.replay(bundle):
             pos = item["position"]
             self.first[pos] = item.get("duplicate_of", pos)
@@ -31,6 +32,25 @@ class _Index:
                 self.current.add(pos)
             if "file" in event and event["file"] not in files:
                 self.absent.add(pos)
+            elif "file" in event:
+                claims.setdefault(event["file"], []).append(pos)
+
+        # One string in the manifest cannot distinguish multiple exports.
+        # Repeated notes alone do not create another execution.
+        self.groups = []
+        self.reused = set()
+        for positions in claims.values():
+            owners = {(self.rows[p]["task"], self.rows[p]["rev"]) for p in positions}
+            attempts = sum(self.rows[p]["type"] in {"work", "done", "unknown"} for p in positions)
+            if len(owners) > 1 or attempts > 1:
+                self.groups.append(positions)
+                self.reused.update(positions)
+
+    def add_groups(self, report, visited):
+        groups = [group for group in self.groups if any(p in visited for p in group)]
+        if groups:
+            report["reused_files"] = groups
+        return report
 
     def matches(self, pos):
         ref = self.rows[pos].get("ref")
@@ -78,16 +98,23 @@ def scan(bundle, *, findings=None):
         # Propagate only toward the caller. A missing file on a parent does
         # not taint a valid source shared by another parent.
         for pos in reversed(path):
-            review = review or pos not in index.current or pos in index.absent
+            review = review or pos not in index.current or pos in index.absent or pos in index.reused
             flagged[pos] = review
 
     review_rows = [p for p in index.rows if p in index.current and flagged[p]]
-    return dict(checked=len(index.current), review_rows=review_rows, cycles=cycles,
+    report = dict(checked=len(index.current), review_rows=review_rows, cycles=cycles,
                 outside_scope=[p for p in index.rows if p in flagged and p not in index.current],
                 missing_files=[p for p in index.rows if p in flagged and p in index.absent],
                 missing_refs=[p for p in index.rows if p in unresolved],
                 ambiguous_refs=[p for p in index.rows if p in ambiguous],
                 structural=structural, review=bool(review_rows or structural))
+    return index.add_groups(report, flagged)
+
+
+def _show_reuse(lines, report):
+    for group in report.get("reused_files", []):
+        lines.append("One filename spans tasks, revisions or execution records at rows "
+                     + ", ".join(map(str, group)) + ". Compare the export receipt and the selected copy.")
 
 
 def display_scan(report):
@@ -106,6 +133,7 @@ def display_scan(report):
                          ("ambiguous_refs", "Ambiguous reference")):
         if report[field]:
             lines.append(label + " at " + numbers(report[field]))
+    _show_reuse(lines, report)
     if report["review_rows"]:
         lines.append("Recheck paths from rows " + numbers(report["review_rows"]) + ".")
         lines.append("Replace --all with --row %d to see one path." % report["review_rows"][0])
@@ -151,7 +179,8 @@ def trace(bundle, row):
             break
         pos = matches[0]
 
-    report["review"] = bool(scope or missing or report["end"] != "no_ref")
+    index.add_groups(report, visited)
+    report["review"] = bool(scope or missing or report.get("reused_files") or report["end"] != "no_ref")
     return report
 
 
@@ -170,6 +199,7 @@ def display(report):
                          ("missing_files", "File missing from the manifest at")):
         if report.get(field):
             lines.append(label + " " + ", ".join(map(str, report[field])))
+    _show_reuse(lines, report)
     lines.append("Positions only. Check the source, conditions and authority before acting.")
     return "\n".join(lines)
 

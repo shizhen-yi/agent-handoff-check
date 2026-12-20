@@ -1,0 +1,8 @@
+{
+  "project": "Fictional press",
+  "task": "cover",
+  "rev": "v2",
+  "event": "export-B",
+  "file": "proof.txt",
+  "sha256": "84c9e7d9811afbd340735df30f7ead88ebfc134ef220b207863ae77d4c421ac9"
+}

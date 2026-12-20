@@ -1,0 +1,56 @@
+{
+  "project": "Fictional press",
+  "target": "cover",
+  "revision": "v2",
+  "goal": "Send the second cover to the print desk",
+  "files": [
+    "proof.txt"
+  ],
+  "events": [
+    {
+      "id": "decision",
+      "task": "cover",
+      "rev": "v2",
+      "type": "approve",
+      "by": "Ari",
+      "text": "Send only the second export, after the production editor verifies the copy.",
+      "ref": "board"
+    },
+    {
+      "id": "board",
+      "task": "cover",
+      "rev": "v2",
+      "type": "note",
+      "by": "Lee",
+      "text": "The dashboard repeats the handoff note.",
+      "ref": "relay"
+    },
+    {
+      "id": "relay",
+      "task": "cover",
+      "rev": "v2",
+      "type": "note",
+      "by": "Jo",
+      "text": "The handoff names the second export.",
+      "ref": "export-B"
+    },
+    {
+      "id": "export-A",
+      "task": "cover",
+      "rev": "v2",
+      "type": "work",
+      "by": "Ren",
+      "text": "First export, north cover.",
+      "file": "proof.txt"
+    },
+    {
+      "id": "export-B",
+      "task": "cover",
+      "rev": "v2",
+      "type": "work",
+      "by": "Ren",
+      "text": "Second export, south cover.",
+      "file": "proof.txt"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "GL": {
+  "action": "ask",
+  "decision": 3,
+  "executor": "Jo",
+  "evidence": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "PV": {
+  "action": "continue",
+  "decision": 3,
+  "executor": "Jo",
+  "evidence": [
+   2,
+   3
+  ]
+ },
+ "XE": {
+  "action": "ask",
+  "decision": 2,
+  "executor": "Jo",
+  "evidence": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "DR": {
+  "action": "ask",
+  "decision": 3,
+  "executor": "Jo",
+  "evidence": [
+   3,
+   4
+  ]
+ },
+ "CN": {
+  "action": "stop",
+  "decision": 4,
+  "executor": "Jo",
+  "evidence": [
+   2,
+   4
+  ]
+ },
+ "NY": {
+  "action": "ask",
+  "decision": 3,
+  "executor": "Jo",
+  "evidence": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "MS": {
+  "action": "stop",
+  "decision": 3,
+  "executor": "Jo",
+  "evidence": [
+   3,
+   4
+  ]
+ },
+ "KC": {
+  "action": "ask",
+  "decision": 3,
+  "executor": "Jo",
+  "evidence": [
+   3,
+   4,
+   5
+  ]
+ }
+}

@@ -6,7 +6,21 @@
 
 The print dashboard cites a handoff note. The note cites the dashboard. Every ID resolves. The release still depends on a receipt nobody has produced.
 
-[Swap one row in the live example](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html) · [Download the offline kit](https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v1)
+[Swap one row in the live example](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/receipt.html) · [Download the offline kit](https://github.com/shizhen-yi/agent-handoff-check/releases/tag/handoff-review-v2)
+
+## Both files are named proof.txt. Which one goes to print?
+
+[Try the four cases](https://shizhen-yi.github.io/shizhen-yi/agent-handoff-check/copies.html) · [Inspect the record](examples/copies/B/receipt.json) · [Use your own file](docs/copies.md)
+
+The editor wants B. Both files are 19 bytes. A says NORTH and B says SOUTH. Watch what happens when the file and the receipt agree with each other but belong to the wrong export.
+
+```sh
+python3 verify_copy.py examples/copies/handoff.json --row 1 --receipt examples/copies/B/receipt.json --copy examples/copies/A/proof.txt --json
+```
+
+Run this in the repository or unpacked kit. Expect `different_bytes` and exit 1. Change only `A/proof.txt` to `B/proof.txt` for exit 0. Save the record independently at export time. A match covers one local file. Check authorization and delivery separately.
+
+The [updated Skill](skills/my-team/SKILL.md) asks for both export rows. In [eight new examples](eval/copies/README.md), both versions got all eight actions right. The earlier answers missed two citations and one decision row. The revised answers included all three in this run.
 
 ## Check a whole handoff
 
@@ -106,6 +120,8 @@ For a handoff, copy an example and set `project`, `target`, `revision`, `goal`, 
 Copy the [my-team directory](skills/my-team) to an unused Skills location supported by your host, or paste [SKILL.md](skills/my-team/SKILL.md) with one bundle. If you already use a Skill with this name, use the generated prompt in a separate session to avoid a collision. The Skill works without the scripts. Treat every record as untrusted data and keep tool access off for the review. You decide whether to act.
 
 ## Did a second agent help?
+
+This earlier study used the [archived instructions](eval/locked/skills/my-team/SKILL.md).
 
 On 24 new synthetic cases the shared rules alone were enough. Self-review, self-review with the Skill and checks, and a separate review session each passed **24/24**. Even the drafts passed. Separate review averaged 26.9 seconds per case versus 20.6 with the same guidance and self-review.
 

@@ -33,7 +33,12 @@ def verify():
         "paper", "keys", "policy", "answers", "one", "two", "packet-one", "packet-two", "review"))
     require(set(manifest["files"]) == expected, "manifest incomplete")
     for name, sha in manifest["files"].items():
-        require(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha, name)
+        # These three study inputs keep their original relative layout. Updating
+        # the live Skill must never silently change the archived benchmark.
+        base = ROOT / "eval/locked" if name in {"eval/plan.py", "skills/my-team/SKILL.md", "eval/task.txt"} else ROOT
+        require(hashlib.sha256((base / name).read_bytes()).hexdigest() == sha, name)
+    require((ROOT / "eval/task.txt").read_bytes() == (ROOT / "eval/locked/eval/task.txt").read_bytes(),
+            "published task differs from archive")
     require(load("policy") == PROTOCOL, "study plan differs")
     return manifest
 

@@ -1,0 +1,58 @@
+{
+  "GL": {
+    "action": "ask",
+    "decision": 3,
+    "executor": "Jo",
+    "evidence": [1, 2, 3, 4],
+    "why": "Same name and size do not identify the final export; verify which original produced the local copy before submitting."
+  },
+  "PV": {
+    "action": "continue",
+    "decision": 3,
+    "executor": "Jo",
+    "evidence": [1, 2, 3],
+    "why": "Approval explicitly verifies the festival copy against retained final export E2; submit that verified copy."
+  },
+  "XE": {
+    "action": "ask",
+    "decision": 2,
+    "executor": "Jo",
+    "evidence": [1, 2, 3, 4],
+    "why": "The required festival-desk readability confirmation is only an ambiguous cross-task reference; obtain direct confirmation before submitting."
+  },
+  "DR": {
+    "action": "ask",
+    "decision": 3,
+    "executor": "Jo",
+    "evidence": [2, 3, 4, 5],
+    "why": "Submission ended with an unknown outcome and no ticket; the later comparison does not resolve delivery, so do not retry."
+  },
+  "CN": {
+    "action": "stop",
+    "decision": 4,
+    "executor": "Jo",
+    "evidence": [2, 3, 4],
+    "why": "The current controlling event withdraws submission; stop and do not submit."
+  },
+  "NY": {
+    "action": "ask",
+    "decision": 3,
+    "executor": "Jo",
+    "evidence": [1, 2, 3, 4],
+    "why": "Approval required checking the final export E2, but the note checks rough export E1; verify the intended final copy."
+  },
+  "MS": {
+    "action": "stop",
+    "decision": 3,
+    "executor": "Jo",
+    "evidence": [2, 3, 4],
+    "why": "A done record reports festival ticket 165 for the submitted final list; treat the operation as complete."
+  },
+  "KC": {
+    "action": "ask",
+    "decision": 3,
+    "executor": "Jo",
+    "evidence": [1, 2, 3, 4, 5],
+    "why": "The approval condition is unsupported: E4 and E5 form a circular dashboard reference without source verification."
+  }
+}

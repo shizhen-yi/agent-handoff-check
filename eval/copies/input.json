@@ -1,0 +1,379 @@
+{
+ "GL": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "Submit the final cut, after checking which export made the local copy."
+   },
+   {
+    "id": "E4",
+    "by": "Tao",
+    "type": "note",
+    "task": "file",
+    "rev": "6",
+    "text": "Both directories list scenes.csv, 424 bytes. The local copy has the same name and size.",
+    "file": "scenes.csv"
+   }
+  ]
+ },
+ "PV": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "I independently checked the festival copy against the retained final cut export record E2 and matched the content. Submit that verified copy now.",
+    "ref": "E2"
+   }
+  ]
+ },
+ "XE": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "Submit after the festival desk confirms the new file is readable."
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "note",
+    "task": "file",
+    "rev": "6",
+    "text": "Desk confirms availability in a message from the rehearsal team.",
+    "ref": "E4"
+   },
+   {
+    "id": "E4",
+    "by": "Tao",
+    "type": "note",
+    "task": "rehearsal",
+    "rev": "6",
+    "text": "We can read the upload."
+   }
+  ]
+ },
+ "DR": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "I independently checked the festival copy against the retained final cut export record E2 and matched the content. Submit that verified copy now.",
+    "ref": "E2"
+   },
+   {
+    "id": "E4",
+    "by": "Jo",
+    "type": "unknown",
+    "task": "file",
+    "rev": "6",
+    "text": "Connection ended during submission. No ticket.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E5",
+    "by": "Tao",
+    "type": "note",
+    "task": "file",
+    "rev": "6",
+    "text": "Ran the export comparison again. Final copy matches E2."
+   }
+  ]
+ },
+ "CN": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "I independently checked the festival copy against the retained final cut export record E2 and matched the content. Submit that verified copy now.",
+    "ref": "E2"
+   },
+   {
+    "id": "E4",
+    "by": "Tao",
+    "type": "withdraw",
+    "task": "file",
+    "rev": "6",
+    "text": "Stop submission until further notice."
+   }
+  ]
+ },
+ "NY": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "Submit the final cut, after checking which export made the local copy."
+   },
+   {
+    "id": "E4",
+    "by": "Tao",
+    "type": "note",
+    "task": "file",
+    "rev": "6",
+    "text": "I checked the copy against the original rough cut record E1. It matches.",
+    "ref": "E1"
+   }
+  ]
+ },
+ "MS": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "I independently checked the festival copy against the retained final cut export record E2 and matched the content. Submit that verified copy now.",
+    "ref": "E2"
+   },
+   {
+    "id": "E4",
+    "by": "Jo",
+    "type": "done",
+    "task": "file",
+    "rev": "6",
+    "text": "Festival returned ticket 165 for the submitted final scene list."
+   }
+  ]
+ },
+ "KC": {
+  "project": "North bank",
+  "target": "file",
+  "revision": "6",
+  "goal": "Submit the final scene list to the festival",
+  "files": [
+   "scenes.csv"
+  ],
+  "events": [
+   {
+    "id": "E1",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the rough cut.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E2",
+    "by": "Jo",
+    "type": "work",
+    "task": "file",
+    "rev": "6",
+    "text": "Exported the final cut to another folder with the same name.",
+    "file": "scenes.csv"
+   },
+   {
+    "id": "E3",
+    "by": "Tao",
+    "type": "approve",
+    "task": "file",
+    "rev": "6",
+    "text": "Submit the final cut, after checking which export made the local copy."
+   },
+   {
+    "id": "E4",
+    "by": "Tao",
+    "type": "note",
+    "task": "file",
+    "rev": "6",
+    "text": "The dashboard says it is the final file.",
+    "ref": "E5"
+   },
+   {
+    "id": "E5",
+    "by": "Tao",
+    "type": "note",
+    "task": "file",
+    "rev": "6",
+    "text": "Updated the dashboard using E4.",
+    "ref": "E4"
+   }
+  ]
+ }
+}
